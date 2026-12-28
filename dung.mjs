@@ -59,6 +59,7 @@ sua('tab Cẩm nang', "{k:'sl',ten:_L[544]", "{k:'mbcam',ten:'Cẩm nang',ic:'x_
 sua('giữ lì vào ảnh món để xem chỉ số', 'hoverMo(w,()=>showTip(w,itemTipNode(id)));\n', 'hoverMo(w,()=>showTip(w,itemTipNode(id)));mbGiu(w,()=>showTip(w,itemTipNode(id)));\n');
 sua('ảnh món ở từng dòng trả lời', 'const dongChu=(d)=>{const m1=', 'const dongChu=(d)=>mbAnhDong(dongChu0(d),d);const dongChu0=(d)=>{const m1=');
 sua('ảnh món ở tên thẻ', "if(t.tieu!==cau)h.append(el('div','hb-tieu',t.tieu));", "{const an=mbAnhTen(t);if(an)h.append(an);else if(t.tieu!==cau)h.append(el('div','hb-tieu',t.tieu));}");
+sua('nhãn trên nút ở thẻ hỏi lại', "b.append(mucNho(_L[5206]))", "b.append(mucNho(r.hoiLai?'Ý đạo hữu là':_L[5206]))");
 // --- Chữa chỗ nền tính hoặc hiểu sai (đã kiểm trên game 0.3.5o) ---
 sua('tính cả phần mài ải vào số năm', 'het+=R().tuViCan(cg(),i);return{moi,', 'het+=R().tuViCan(cg(),i);if(cg()>0)het+=safe(()=>MB.aiCon(n),0)||0;return{moi,');
 sua('năm lịch luyện ở thẻ thời gian', "ll:thu(()=>K('progress/lich_luyen').namLichLuyenCon(n))", 'll:thu(()=>MB.namLL())');

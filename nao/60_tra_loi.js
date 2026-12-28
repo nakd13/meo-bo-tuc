@@ -66,7 +66,7 @@ function traLoi(cau, c = taoC(), { nho = false } = {}) {         // nho: nhớ c
   cau = String(cau ?? '').slice(0, 240);                          // dán nhầm cả đoạn văn thì chỉ đọc phần đầu, khỏi treo trang
   const s = chuan(cau), y = s && !HOI_GIO.test(s) ? thu('Hiểu câu hỏi', () => yDinh(cau, c, nho)) : null; let kq;
   if (!y?.khoi && !c?.nv && CAN_NHAN_VAT.test(s)) { const cd = thu('Tìm chủ đề', () => timChuDe(cau, dangDung()), []) ?? []; return { cau, khoi: [tuVan('Câu này cần có nhân vật', 'Vào một kiếp rồi hỏi lại. Lúc đó mèo đọc cảnh giới, linh căn, túi đồ của ngươi để trả lời đúng cho ngươi.', { hoi: [] })], goiY: cd.slice(0, 3).map(x => ({ id: x.id, ten: x.e.ten })), biet: true }; }
-  if (y?.khoi) { const cd = thu('Tìm chủ đề', () => timChuDe(cau, dangDung()), []) ?? [], lien = new Set((y.khoi.lien ?? []).map(x => x.id)); kq = { cau, khoi: [y.khoi], goiY: cd.filter(x => !lien.has(x.id)).slice(0, 3).map(x => ({ id: x.id, ten: x.e.ten })), biet: true }; }
+  if (y?.khoi) { const cd = thu('Tìm chủ đề', () => timChuDe(cau, dangDung()), []) ?? [], lien = new Set((y.khoi.lien ?? []).map(x => x.id)); kq = { cau, noi: !!y.noi, khoi: [y.khoi], goiY: cd.filter(x => !lien.has(x.id)).slice(0, 3).map(x => ({ id: x.id, ten: x.e.ten })), biet: true }; }
   else kq = traLoiGoc(cau, c);
   if (nho) im(() => nhoNgu(kq, y)); return kq;
 }

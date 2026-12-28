@@ -32,7 +32,7 @@ function doiThe(k) {
     the.mon = [k.item];
   } else if (k.loai === 'tu_van') {
     them(DAM(k.kl), k.viec.map(x => DONG((x.xong === true ? '✓ ' : x.xong === false ? '✗ ' : '• ') + x.ten + (x.ghi ? '. ' + hoaDau(x.ghi) : ''))));
-    for (const n of k.nhom) them(DAM(n.ten), n.mon.map(m => ({ t: '• ' + m.ten + (m.ghi ? ': ' + sachChu(m.ghi) : ''), ...(m.id ? { mon: m.id, ten: m.ten } : {}) })));
+    for (const n of k.nhom) them(DAM(n.ten), n.mon.map(m => ({ t: '• ' + m.ten + (m.ghi ? ': ' + sachChu(m.ghi) : ''), ...(m.id ? { mon: m.id, ten: m.ten } : m.noi ? { noi: m.noi } : {}) })));
     them(bangDong(k.bang), soThuTu(k.b), k.ghi.map(DONG)); the.goi.push(...k.hoi.map(q => ({ hoi: q })), ...k.lien.map(maBai));
   } else if (k.loai === 'the') {
     the.phu ||= sachChu(k.phu); them(DONG(k.chu), k.dong.map(([a, b]) => DONG(`${a}: ${b}`))); if (k.item) the.mon = [k.item];
@@ -52,11 +52,11 @@ function hoiNao(cau, { nho = true } = {}) {
   const k = rieng ? { khoi: [rieng], goiY: [] } : thu('Hỏi não', () => traLoi(goiHop(goiLua(cau)), undefined, { nho }), null); if (!k?.khoi?.length) return null;
   const d = k.khoi[0], the = k.khoi.map(doiThe).filter(x => x.dong.length); if (!the.length) return null;
   const co = new Set(the.flatMap(t => t.goi.map(g => g.hoi))); the[the.length - 1].goi.push(...k.goiY.filter(x => !co.has(x.ten)).map(maBai));
-  return { the, loai: d.loai, uuTien: !!d.uuTien, diem: d.diem ?? 1, ngo: !!d.ngo, gan: !!(d.gan || d.gan1?.length) };
+  return { the, loai: d.loai, uuTien: !!d.uuTien, noiTiep: !!k.noi, diem: d.diem ?? 1, ngo: !!d.ngo, gan: !!(d.gan || d.gan1?.length) };
 }
 function hoiMaNao(ma) {
   const c = taoC(); if (ma.mon) { const i = TT.content.items.get(ma.mon), k = i && thu('Hỏi một món', () => monBlock(c, i)); if (!k) return null; moHoi(); NGU.mon = ma.mon; return { the: [doiThe(k)] }; }
-  if (ma.bai) { const e = KT.find(x => x.id === ma.bai); return e ? { the: [doiThe(giaiBai(e, c))] } : null; } return null;
+  if (ma.bai) { const e = KT.find(x => x.id === ma.bai); if (e) { moHoi(); NGU.bai = e.id; } return e ? { the: [doiThe(giaiBai(e, c))] } : null; } return null;
 }
 const camNang = () => { const N = new Map(); for (const e of dangDung()) (N.get(e.nhom) ?? N.set(e.nhom, []).get(e.nhom)).push({ id: e.id, ten: e.ten }); return [...N]; };
 const timCam = q => (sachChu(q) ? (thu('Tìm chủ đề', () => timChuDe(q, dangDung()), []) ?? []).slice(0, 6).map(x => ({ id: x.id, ten: x.e.ten })) : []);
@@ -66,10 +66,10 @@ function ngheCua(n) {
   if (x) { x.ke = x.ke.map(xung); x.loi = x.loi.map(xung); if (Array.isArray(x.chan)) x.chan = x.chan.map(xung); }
   return { id, ds: D.map(k => ({ id: k, ten: tenNghe(k), co: !!c.nv?.nghe?.[k] })), nv: !!c.nv, x, kl: chu(x?.bai?.kl), vi: chu(x?.bai?.vi), buoc: (x?.bai?.b ?? []).map(y => xung(dien(y, c))), cacBuoc: CAC_BUOC, so, pt, tenPham, tenCS };
 }
-const xuat = { nguoiHoi, PB, KT, TT: () => TT, TINH_TRANG, LOI_DOC, timChuDe, hieuXepHang, xepHang, traLoiXepHang, traLoi, taoC, bayGio, hocNghe, timMon, cachLay, noiRa, lapLo, giaVe, giaChiu, hanChiu, trangVe, soVe, duVe, soiViec, moHoi, cacTen, yDinh, goiYGo, LICH, NGU, danhThu, thayMon, datThu, deLay, phanTui, canViec, doiThe, hoiNao, hoiMaNao };
+const xuat = { nguoiHoi, PB, KT, TT: () => TT, TINH_TRANG, LOI_DOC, timChuDe, hieuXepHang, xepHang, traLoiXepHang, traLoi, taoC, bayGio, hocNghe, timMon, cachLay, noiRa, lapLo, giaVe, giaChiu, hanChiu, trangVe, soVe, duVe, soiViec, moHoi, cacTen, yDinh, goiYGo, LICH, NGU, danhThu, thayMon, datThu, deLay, phanTui, canViec, doiThe, hoiNao, hoiMaNao, tbXep, tbChon, tbMa, tbLapMuc, tbLapDan, tbQuen: () => { TB_MUC = null; TB_DO = null; }, tbXong: () => !!TB_MUC };
 return {
   // Chỉ nhận tt, mod; không đăng ký bảng, phím, nút, vé hay tự cập nhật nào: những thứ đó phần nền lo.
-  noi(tt, mod, heLoTu) { TT = tt; MOD = mod; if (heLoTu) HE_LO = heLoTu; if (im(() => localStorage.getItem('mod:' + ID + ':thu') === '1', false)) window.__mbt = xuat; },
-  hoi: hoiNao, hoiMa: hoiMaNao, camNang, timBai: timCam, nghe: ngheCua, soBai: () => dangDung().length, aiCon: nv => aiCon(nv), namLL: () => namLL(taoC()), nghia: v => TN_DUNG[chuan(v.ten)] ?? v.nghia, hong: () => TINH_TRANG.filter(x => !x.ok).map(x => x.ten + ': ' + x.loi),
+  noi(tt, mod, heLoTu) { TT = tt; MOD = mod; setTimeout(() => im(tbLapDan), 6000); if (heLoTu) HE_LO = heLoTu; if (im(() => localStorage.getItem('mod:' + ID + ':thu') === '1', false)) window.__mbt = xuat; },
+  hoi: hoiNao, nho: nhoThe, hoiMa: hoiMaNao, trung: (cau, t) => { const w = new Set(chuan(t).split(' ')); return new Set(chuan(cau).split(' ').filter(x => !NHE.has(x) && w.has(x))).size; }, chon: (cau, r, n) => thu('Xếp hạng chung', () => tbChon(cau, r, n), null), camNang, timBai: timCam, nghe: ngheCua, soBai: () => dangDung().length, aiCon: nv => aiCon(nv), namLL: () => namLL(taoC()), nghia: v => TN_DUNG[chuan(v.ten)] ?? v.nghia, hong: () => TINH_TRANG.filter(x => !x.ok).map(x => x.ten + ': ' + x.loi),
 };
 })(); } catch (e) { MB_LOI = e; }

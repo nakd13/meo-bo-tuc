@@ -4,21 +4,44 @@ function mbGhep(bot){
 if(NN!=='vi')return bot;
 let truoc='nen';
 const noi=(r,cau)=>{truoc='mb';return{loai:'tra',the:r.the.slice(0,2),cau};};
+// Khi nào não được trả lời thay thẻ nền đã có. Thẻ đang tính dở (cham), thẻ tính theo đúng nhân vật, thẻ món: luôn giữ của nền.
+const nhuong=(r,n,cau)=>{
+if(!n||n.ngo||n.gan||r.the.some((t)=>t.cham))return false;
+const t=r.the[0],p=String(t.phu||''),bai=n.loai==='bai',tv=n.loai==='tu_van',chu=(t.dong||[]).map((d)=>d.t||'').join(' ');
+if(/^(Thuật ngữ|Sự kiện|Thế cục|Hệ phái)/.test(p)||/^Theo lời game/.test(p)&&/Có thể tìm hiểu:|Trong túi đang có:/.test(chu))return(bai||tv)&&n.diem>=0.6;
+if(/^Cảnh giới$/.test(p))return !/(thọ|tho|tỉ lệ|ti le).{0,20}(bao nhiêu|bao nhieu|mấy|may)/i.test(cau)&&(bai&&n.diem>=0.6||tv);
+if(/^Không có chi/.test(t.tieu||''))return false;
+if(/^(Bot suy xét|Soi nhân vật|Theo save|Bế quan ở|Xem trước|Đang |Còn |\d)/.test(p)||/phẩm ·/.test(p))return false;
+// thẻ nền loại khác: đếm chữ trong câu có trên đầu đề mỗi bên, bên nào sát câu hơn thì được
+const a=MB.trung(cau,t.tieu||''),b=MB.trung(cau,n.the[0].tieu||'');
+return bai&&(n.diem>=0.8&&b>=a||b>a)||tv&&(b>a||a===0);};
+const nutNen=(k,cau)=>{const t=k.the[k.the.length-1];t.goi=[{hoi:'Xem cách trả lời khác',ma:{loai:'nen',cau}},...(t.goi||[])];return k;};
 const NOI= /(^|\s)(nó|no|món này|mon nay|cái này|cai nay|cái đó|cai do|con này|con nay)(\s|$)/i;
 // "Món nào hợp với tôi", "nên dùng món nào": não tính theo linh căn, cảnh giới, túi đồ của đúng nhân vật này nên được trả lời trước
 const HOP= /(hợp|hop)\s+((với|voi)\s+)?(tôi|toi|ta|mình|minh|em|tớ|to)(\s|$|[?.!,])|(nên|nen)\s+(dùng|dung|chọn|chon|đeo|deo|lấy|lay|mua|lắp|lap)\s.*(nào|nao|gì|gi)(\s|$|[?.!,])/i;
-const hoi=(cau)=>{
-const n=safe(()=>MB.hoi(cau),null);
-if(n&&(n.uuTien||n.loai==='xep_hang'||n.loai==='tu_van'&&!n.ngo&&!n.gan&&HOP.test(cau)||truoc==='mb'&&NOI.test(cau)&&!n.ngo))return noi(n);
+let nCu=null;const hoiCu=(cau)=>{
+const n=nCu=safe(()=>MB.hoi(cau),null);
+if(n&&(n.uuTien||n.noiTiep&&!n.ngo&&!n.gan||n.loai==='xep_hang'||n.loai==='tu_van'&&!n.ngo&&!n.gan&&HOP.test(cau)||truoc==='mb'&&NOI.test(cau)&&!n.ngo))return noi(n);
 let r=null;try{r=bot.hoi(cau);}catch(e){note(e);}
 const yeu=!r||!r.the||!r.the.length||r.loai==='gan'||r.loai==='bi';
 if(r&&r.loai==='giau')return r;
+if(!yeu&&safe(()=>nhuong(r,n,cau),false))return nutNen(noi(n),cau);
 if(yeu&&n&&!(n.ngo&&r&&r.the&&r.the.length))return noi(n);
 if(!r)return{loai:'bi',the:[]};
+for(const t of r.the)for(const d of t.dong||[])if(typeof d.t==='string'&&d.t.includes('{'))d.t=d.t.replace(/\(?\{[^{}]*\}?\)?/g,'…').replace(/…(\s*…)+/g,'…').replace(/\s+([,.])/g,'$1');
 truoc='nen';
 if(!yeu&&n&&!n.ngo&&!n.gan&&n.diem>=0.6&&n.loai!=='the'&&n.loai!=='mon'&&!r.the.some((t)=>t.cham)){const t=r.the[r.the.length-1];t.goi=[{hoi:'Xem cách trả lời khác',ma:{loai:'mb',cau}},...(t.goi||[])];}
+if(r&&r.the&&r.the[0])safe(()=>MB.nho(r.the[0],n));
 return r;};
-const hoiMa=(ma,cau)=>{if(ma&&ma.loai==='mb'){const r=safe(()=>ma.cau?MB.hoi(ma.cau):MB.hoiMa(ma),null);return r?noi(r):{loai:'bi',the:[]};}truoc='nen';return bot.hoiMa(ma,cau);};
+const hoi=(cau)=>{
+const r=hoiCu(cau);if(!r||['giau','ngoai','trong'].includes(r.loai)||r.hieu||nCu&&nCu.noiTiep)return r;   // câu nối tiếp câu trước: để máy cũ lo
+const c=safe(()=>MB.chon(cau,r,nCu),null);if(!c)return r;
+const nut=(ds)=>ds.map((x)=>({hoi:x.ten,ma:x.bai?{loai:'mb',bai:x.bai}:{loai:'cau',cau:x.hoi}}));
+if(c.hoiLai)return{loai:'tra',the:[{tieu:'Đạo hữu muốn hỏi chuyện nào?',phu:'Mèo chưa chắc ý câu này. Bấm đúng ý, hoặc hỏi lại rõ hơn.',dong:[],goi:nut(c.hoiLai),mon:[]}],hoiLai:true};
+let k=r;if(!c.giu){k=c.hoi?hoiCu(c.hoi):safe(()=>MB.hoiMa(c),null);if(!k||!k.the||!k.the.length)return r;truoc='mb';k={loai:'tra',the:k.the.slice(0,2),cau};}
+const t=k.the[0];if(t&&!t.cham)t.goi=[...(c.hay?nut(c.hay):[]),...(c.giu||!r.the.length?[]:[{hoi:'Xem cách trả lời khác',ma:{loai:'cu',cau}}]),...(t.goi||[])];
+if(t&&c.hay&&!t.phu)t.phu='Mèo chưa chắc ý này. Không phải thì bấm nút bên dưới.';return k;};
+const hoiMa=(ma,cau)=>{if(ma&&(ma.loai==='cau'||ma.loai==='cu'))return hoiCu(ma.cau);if(ma&&ma.loai==='mb'){const r=safe(()=>ma.cau?MB.hoi(ma.cau):MB.hoiMa(ma),null);return r?noi(r):{loai:'bi',the:[]};}truoc='nen';if(ma&&ma.loai==='nen')return bot.hoi(ma.cau);return bot.hoiMa(ma,cau);};
 return Object.assign({},bot,{hoi,hoiMa});
 }
 // Ảnh món lấy từ kho ảnh của game (gồm cả món do mod thêm); chạm vào ảnh là xem thẻ món. Không có ảnh thì để chữ như cũ.

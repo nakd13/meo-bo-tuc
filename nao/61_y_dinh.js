@@ -1,6 +1,11 @@
 // ===== Hiểu người chơi muốn gì: bóc tên trong câu, nhận loại câu hỏi, nhớ câu trước để hỏi nối =====
-const NGU = { mon: null, dich: null, ds: [], y: '' };             // món, con địch, danh sách món vừa nhắc
-const moHoi = () => { NGU.mon = NGU.dich = null; NGU.ds = []; NGU.y = ''; };
+const NGU = { mon: null, dich: null, ds: [], y: '', bai: null, tong: null, thay: null };             // món, con địch, danh sách món vừa nhắc
+const moHoi = () => { NGU.mon = NGU.dich = null; NGU.ds = []; NGU.y = ''; NGU.bai = NGU.tong = NGU.thay = null; };
+// Phần nền vừa trả lời: thẻ nói về một món hay một con địch thì nhớ lấy, để câu "nó sợ hệ gì" hiểu được
+function nhoThe(t, n) {
+  if (n?.noiTiep) return; const chu = (t.dong ?? []).map(d => d.t ?? '').join(' '), tong1 = im(() => dsTong(taoC()).map(x => ({ t: x.d.ten, i: chu.indexOf(x.d.ten) })).filter(x => x.i >= 0).sort((a, b) => a.i - b.i)[0]?.t); if (tong1 && /tông/i.test(t.tieu ?? '')) NGU.tong = tong1; const e = T1 => im(() => lapTen().m.get(chuan(T1)))?.find(x => x.loai === 'enemy' || x.loai === 'item'), x = e(t.tieu ?? '');
+  if (x?.loai === 'enemy') { NGU.dich = x.x.id; NGU.mon = null; } else if (x || (t.mon ?? []).length === 1) { NGU.mon = x?.x.id ?? t.mon[0]; NGU.dich = null; }
+}
 let TU_TEN = null;
 const tuTen = () => { const T = lapTen(); if (TU_TEN?.T !== T) TU_TEN = { T, s: new Set(T.ds.flatMap(x => x.split(' '))) }; return TU_TEN.s; };
 const tungChu = (a, b) => { const x = a.split(' '), y = b.split(' '); return x.length !== y.length || x.every((w, i) => lech(w, y[i], 1) <= 1); };   // mỗi chữ sai nhiều nhất một lỗi, để "Hàn" không thành "Thanh"
@@ -51,11 +56,11 @@ const R1 = {
   soSanh: /\b(voi|hay|hoac|hon|doi|thay|bo|so|nen|va|manh|tot|vs|khac|lap|lay|bang)\b/, doi: /\b(doi|thay|bo|vut|go)\b.*\b(lay|bang|lap|sang|qua|deo|xai|dung|len)\b/,
   gia: /\b(gia (bao nhieu|ca|the nao|may)|bao nhieu (tien|linh thach|linh)|ban duoc (bao nhieu|nhieu|may)|gia (cua no )?(la )?bao nhieu|may (tien|linh thach)|dat khong|gia$)/, giuBan: /\b(giu|ban|vut)\b.*\b(hay|khong|di|chua)\b|\bnen (giu|ban|vut)\b/,
   loi: /\b(che|luyen|ren|ve|lam|khac|dieu che)\b.*\b(loi|lai|lo von|hoa von)\b.*\b(khong|chu|bao nhieu|nhieu)\b|\b(co|duoc) (loi|lai)\b/, deLamGi: /\b(de lam gi|dung lam gi|lam (duoc )?gi$|lam duoc (cai )?gi|cong dung|co tac dung|tac dung (gi|cua)|dung (vao|cho) (viec )?gi|can cho|dung de)\b/,
-  cheCan: /\b(che|luyen|ren|ve|lam ra|dieu che)\b.*\b(can (gi|nhung)|the nao|ra sao|nguyen lieu|lam sao|kieu gi|sao|cach)\b|\b(cach|cong thuc|nguyen lieu) (che|luyen|ren|ve|lam|cua)?\b/, hop: /\bhop (voi )?(ta|minh|toi|tui|khong)\b|\bco hop\b|\bhop khong\b/, dungSao: /\b(dung|xai|su dung|lap|deo|uong|an|kich hoat)\b.{0,12}\b(sao|the nao|kieu gi|ra sao|cach nao|lam sao)\b|\bcach (dung|xai|su dung|lap|deo|uong)\b|\bco roi thi\b/,
-  oDau: /\b(o dau|cho nao|noi nao|dau ra|kiem dau|tim dau|mua dau|kiem sao|lay sao|cach (lay|kiem|tim)|dau (vay|the|a)?$)|\b(kiem|mua|tim|lay) .*\b(dau|sao|the nao|cach nao)\b/, khac: /\bcon (mon|cai|loai|vien|thu|con|do|ngon|gi)?.*\bkhac\b|\b(loai|mon|cai|vien) (nao )?khac\b|\bthay the\b|\bthay bang gi\b/, honDang: /\bhon\b.*\b(khong|dang|chua)\b|\bdang (deo|dung|mang|lap|co)\b.*\b(hon|sao|the nao)\b/,
+  cheCan: /\b(che|luyen|ren|ve|lam ra|dieu che)\b.*\b(can (gi|nhung)|the nao|ra sao|nguyen lieu|lam sao|kieu gi|sao|cach)\b|\btu (che|luyen|ren|ve) (duoc|noi)\b|\b(cach|cong thuc|nguyen lieu) (che|luyen|ren|ve|lam|cua)?\b/, hop: /\bhop (voi )?(ta|minh|toi|tui|khong)\b|\bco hop\b|\bhop khong\b/, dungSao: /\b(dung|xai|su dung|lap|deo|uong|an|kich hoat)\b.{0,12}\b(sao|the nao|kieu gi|ra sao|cach nao|lam sao)\b|\bcach (dung|xai|su dung|lap|deo|uong)\b|\bco roi thi\b/,
+  oDau: /\b(o dau|cho nao|noi nao|dau ra|kiem dau|tim dau|mua dau|kiem sao|lay sao|cach (lay|kiem|tim)|dau (vay|the|a)?$)|\b(kiem|mua|tim|lay) .*\b(dau|sao|the nao|cach nao)\b/, khac: /\bcon (mon|cai|loai|vien|thu|con|do|ngon|gi)?.*\bkhac\b|\b(loai|mon|cai|vien) (nao )?khac\b|\bthay the\b|\bthay bang (cai |mon |do )?gi\b/, honDang: /\bhon\b.*\b(khong|dang|chua)\b|\bdang (deo|dung|mang|lap|co)\b.*\b(hon|sao|the nao)\b/,
   danh: /\b(danh|thang|solo|an (duoc|noi)|choi lai|ha|giet|diet|chay|so no|nguy hiem|manh khong|noi khong|dau (duoc|noi|lai))\b/, mang: /\b(mang|dung|chuan bi|dem|can|xai|lap|uong)\b.*\bgi\b/, heDich: /\b(he gi|so (he )?gi|khac (bang|bang gi|che|gi|he)|yeu (he )?gi|diem yeu|ky gi|thuoc he)\b/,
 };
-const NOI_LAI = /\b(no|mon (nay|do|kia)|cai (nay|do|kia|dau tien)|con (nay|do|kia)|vien (nay|do)|thu (nay|do)|ngon (nay|do))\b/, TU_NOI = new Set('dung mua ban gia kiem tim lay che luyen ren ve hop manh hon roi dau khac loai mon vien thu con xai deo lap uong tien linh thach nguyen lieu cong thuc cho noi danh thang duoc giu so dang sua kho dat re can mang bang'.split(' '));
+const NOI_LAI = /\b(no|mon (nay|do|kia)|cai (nay|do|kia|dau tien)|con (nay|do|kia)|vien (nay|do)|thu (nay|do)|ngon (nay|do))\b/, TU_NOI = new Set('dung mua ban gia kiem tim lay che luyen ren ve hop manh hon roi dau khac loai mon vien thu con xai deo lap uong tien linh thach nguyen lieu cong thuc cho noi danh thang duoc giu so dang sua kho dat re can mang bang thay'.split(' '));
 // Câu ngắn nhưng tự nó đã đủ nghĩa: không phải hỏi nối về món vừa nhắc
 const CHUYEN_KHAC = /\b(kiem|lam|can|thieu|het|cay) tien\b|\b(kiem|dung|tieu|co|nhieu|het|thieu|cay) linh thach\b|\b(ban|mua|che|ren|luyen|kiem|tim|lap|xai|dung|giu|mang) do\b|\b(tim|kiem|hoc|mua|lay) cong thuc\b/, CHUYEN_DANH = /\bdanh\b|\bthang\b|\bkho (qua|the)\b|\b(mang|dem|chuan bi) (gi|nhung)\b/;
 const THU_TU = [[/\b(mon|cai|vien|con)? ?(dau tien|thu nhat|so 1)\b/, 0], [/\b(mon|cai|vien|con)? ?(thu hai|thu 2|so 2)\b/, 1], [/\b(mon|cai|vien|con)? ?(thu ba|thu 3|so 3)\b/, 2]];
@@ -65,9 +70,9 @@ function hoiMon(c, s, i, noi) {                                   // câu hỏi 
   if (x.giuBan.test(s)) return traGiuBan(c, i); if (x.deLamGi.test(s)) return traDungGi(c, i); if (x.hop.test(s)) return traHop(c, i); if (x.honDang.test(s)) { const d = monDangDung(c, i); if (d && d.id !== i.id) return soSanh(c, i, d); }
   return noi ? monBlock(c, i) : undefined;
 }
-function hoiDich(c, s, e, noi) { const x = R1; if (/\b(o dau|cho nao|tim|gap)\b/.test(s)) return traDanh(c, e, 'o_dau'); if (x.heDich.test(s)) return traDanh(c, e, 'he'); if (x.mang.test(s)) return traDanh(c, e, 'mang'); if (x.danh.test(s) || noi) return traDanh(c, e); }
+function hoiDich(c, s, e, noi) { const x = R1; if (/\b(roi|rot|nhat|cho) (ra |duoc )?(do|mon|cai|thu)?( )?gi\b/.test(s)) { const r = [...new Set((e.roi ?? []).map(y => monId(gon(y.add_item) ?? gon(y.id) ?? gon(y.item))).filter(Boolean))]; return tuVan(`${e.ten} rơi đồ gì`, r.length ? `Đánh thắng ${e.ten} có thể được: ${lietKe(r.slice(0, 8).map(i => i.ten))}.` : `Game không ghi món rơi riêng cho ${e.ten}. Thắng nó được phần thưởng chung theo cảnh giới.`, { nhom: [{ ten: 'Món có thể rơi', mon: r.slice(0, 8).map(i => dong1(i, '')) }], lien: ['san_yeu'] }); } if (/\b(o dau|cho nao|tim|gap)\b/.test(s)) return traDanh(c, e, 'o_dau'); if (x.heDich.test(s)) return traDanh(c, e, 'he'); if (x.mang.test(s)) return traDanh(c, e, 'mang'); if (x.danh.test(s) || noi) return traDanh(c, e); }
 function yDinh(cau, c, nho) {                                      // { khoi, mon, dich } hoặc null
-  if (!c?.nv) return null; const s = chuan(cau).replace(/\b(ko|hem|hok|khum)\b/g, 'khong'), dau = ' ' + sach(cau) + ' ', T = cacTen(cau, c), mon = T.filter(x => x.loai === 'item').map(x => x.x), dich = T.filter(x => x.loai === 'enemy').map(x => x.x), g = T.some(x => x.gan);
+  if (!c?.nv) return null; const s = chuan(cau).replace(/\b(ko|hem|hok|khum)\b/g, 'khong'), dau = ' ' + sach(cau) + ' ', T = (TB_NHO.cau = cau, TB_NHO.ten = cacTen(cau, c)), mon = T.filter(x => x.loai === 'item').map(x => x.x), dich = T.filter(x => x.loai === 'enemy').map(x => x.x), g = T.some(x => x.gan);
   const tra = (khoi, them = {}) => khoi ? { khoi: g ? { ...khoi, gan1: T.filter(x => x.gan).map(x => x.ten) } : khoi, mon: mon[0], dich: dich[0], ...them } : undefined, ng = ngheTrong(s), cg = cgTrong(s), ta = c.nv.canhGioi;
   if (mon.length >= 2 && R1.soSanh.test(s) && mon[0].id !== mon[1].id) { const d = R1.doi.test(s), t = tach(cau).map(x => x.k), [p, q] = T.filter(x => x.loai === 'item'), nguoc = d && /^(sang|bang|lay|lap|deo|dung)$/.test(t[p.i - 1] ?? '') && /^(bo|cho|vut|thay|doi)$/.test(t[q.i - 1] ?? ''); return tra(nguoc ? soSanh(c, mon[1], mon[0], true) : soSanh(c, mon[0], mon[1], d)); }
   if (ng.length >= 2 && /\b(voi|hay|hoac|nen|hon|chon)\b/.test(s) && !mon.length) return tra(traNghe(c, ng.slice(0, 2)));
@@ -75,11 +80,18 @@ function yDinh(cau, c, nho) {                                      // { khoi, mo
   // hỏi nối: câu không có tên nào mà nhắc tới "nó", hoặc chỉ gồm chữ hỏi chung
   if (!T.length && nho) {
     const q = tach(cau).map(x => x.k), vt = THU_TU.find(([r]) => r.test(s)), chung = NOI_LAI.test(s) || q.length <= 7 && q.every(w => NHE.has(w) || TU_NOI.has(w) || TU_TRA.has(w)) && !/\b(boss|tong|nghe|tui)\b/.test(s) && !CHUYEN_KHAC.test(s) && !(NGU.mon && CHUYEN_DANH.test(s));
-    if (vt && NGU.ds[vt[1]]) { const i = monId(NGU.ds[vt[1]]); if (i) return { khoi: hoiMon(c, s.replace(vt[0], ' '), i, true), mon: i }; }
-    if (chung && NGU.dich && !(NGU.mon && /\b(mua|ban|che|luyen|dung sao|xai)\b/.test(s))) { const e = TT.content.enemies.get(NGU.dich), k = e && hoiDich(c, s, e, true); if (k) return { khoi: k, dich: e }; }
-    if (chung && NGU.mon) { const i = monId(NGU.mon), k = i && (/\bdang (deo|dung|mang|lap|co)\b/.test(s) && monDangDung(c, i) ? soSanh(c, i, monDangDung(c, i)) : hoiMon(c, s, i, NOI_LAI.test(s) || T.du.length <= 4)); if (k) return { khoi: k, mon: i }; }
+    if (vt && NGU.ds[vt[1]]) { const i = monId(NGU.ds[vt[1]]); if (i) return { khoi: hoiMon(c, s.replace(vt[0], ' '), i, true), mon: i, noi: true }; }
+    if (/\b(khong|chua|chang) (co|du) (tien|linh thach)\b|\bhet tien\b/.test(s) && (NGU.mon || NGU.bai || NGU.tong)) { const e = KT.find(x => x.id === 'linh_thach'); if (e) return { khoi: { ...giaiBai(e, c), diem: 1 }, noi: true }; }
+    if (NGU.tong && (/\btong (do|nay|ay|kia)\b/.test(s) || !/\btong\b/.test(s) && /^((vay|the|roi) )?(di |muon )?(vao|o dau|bao xa|xa khong)\b/.test(s)) && !/\b(bac|roi|len|nhiem vu)\b/.test(s) && q.length <= 7) { const k = traTongNay(c, s); if (k) return { khoi: k, noi: true, tong: NGU.tong }; }
+    if (chung && NGU.dich && !(NGU.mon && /\b(mua|ban|che|luyen|dung sao|xai)\b/.test(s))) { const e = TT.content.enemies.get(NGU.dich), k = e && hoiDich(c, s, e, true); if (k) return { khoi: k, dich: e, noi: true }; }
+    if (chung && NGU.mon) { const i = monId(NGU.mon), k = i && (NGU.thay && /\bthay (bang|the)\b/.test(s) && monId(NGU.thay) ? monBlock(c, monId(NGU.thay), c.nv.tuiDo?.[NGU.thay] > 0 ? 'dung' : 'lay') : /\b(cho|noi|tiem) nao khac\b/.test(s) ? monBlock(c, i, 'lay') : /\bdang (deo|dung|mang|lap|co)\b/.test(s) && monDangDung(c, i) ? soSanh(c, i, monDangDung(c, i)) : hoiMon(c, s, i, NOI_LAI.test(s) || T.du.length <= 4)); if (k) return { khoi: k, mon: NGU.thay && /\bthay (bang|the)\b/.test(s) ? monId(NGU.thay) : R1.khac.test(s) && k.nhom ? undefined : i, noi: true }; }
+    // hỏi nối về chuyện đang nói: "vậy uống đan gì", "học ở đâu". Ghép tên chuyện đó vào rồi tìm lại
+    const e = NGU.bai && KT.find(x => x.id === NGU.bai); if (e && /^(la sao|noi ro|giai thich|(khong|chua) hieu|sao nua|the la sao)\b/.test(s)) { const k = giaiBai(e, c); return { khoi: { ...k, diem: 1 }, noi: true }; }
+    if (e && q.length <= 7 && !HOI_GIO.test(s) && !CHUYEN_KHAC.test(s) && (/^(vay|the|roi|con) /.test(s) || q.every(w => NHE.has(w) || TU_NOI.has(w) || TU_TRA.has(w) || /^(hoc|vao|bat|dau|nam|xong|nhieu)$/.test(w)))) {
+      const chuDe = e.nghe ? 'nghề ' + tenNghe(e.nghe) : e.noi_tiep ?? NOI_BAI[e.id] ?? ''; if (chuDe) { const s1 = cau.replace(/^\s*(vậy|thế|rồi|còn|vay|the|roi|con)\s+/i, '') + ' ' + chuDe, k = hoiChung(c, chuan(s1), ' ' + sach(s1) + ' ', { ng: ngheTrong(chuan(s1)), cg: cgTrong(chuan(s1)), ta }) ?? traLoiGoc(s1, c).khoi.find(x => x.loai === 'bai' && !x.ngo && x.diem >= .5); if (k) return { khoi: { ...k, diem: 1 }, noi: true }; }
+    }
   }
-  if (mon.length === 1) { const k = hoiMon(c, s, mon[0]); if (k) return tra(k); if (nho && /\b(the con|con)\b/.test(s) && T.du.every(w => NHE.has(w))) return tra(monBlock(c, mon[0])); if (/\b(danh|thang|manh)\b/.test(s) && R1.honDang.test(s)) return tra(hoiMon(c, 'hon dang', mon[0])); }
+  if (mon.length === 1) { const k = hoiMon(c, s, mon[0]); if (k) return tra(k); if (nho && /\b(the con|con)\b/.test(s) && T.du.every(w => NHE.has(w))) return tra(NGU.y && hoiMon(c, NGU.y, mon[0]) || monBlock(c, mon[0]), { noi: !!NGU.y }); if (/\b(danh|thang|manh)\b/.test(s) && R1.honDang.test(s)) return tra(hoiMon(c, 'hon dang', mon[0])); }
   if (mon.length || dich.length) return null;                       // có tên mà không rõ ý: để phần tra tên trả lời
   const k = hoiChung(c, s, dau, { ng, cg, ta }); return k ? { khoi: k } : null;
 }
@@ -133,11 +145,21 @@ function hoiNhom(c, s, dau, he, la) {
   if (!y || y.hon) return; if (!/\b(nao|gi)\b/.test(s) && !/\bco\b.*\bkhong\b/.test(s)) return; if (he && !y.he) y.he = he; if (y.cg !== undefined && !y.len) y.ta = true;
   if (['linh_duoc', 'yeu_tai', 'nguyen_lieu', 'dung_cu'].includes(y.nhom)) return; return traChon(c, y);
 }
+const NOI_BAI = { tu_vi_day: 'phá bình cảnh', dao_chuong: 'đạo chướng', dot_pha: 'đột phá', tam_ma: 'tâm ma', tho_nguyen: 'tăng thọ', lich_luyen: 'lịch luyện', be_quan: 'bế quan', di_hoa: 'dị hỏa', y_canh: 'ý cảnh', ban_menh: 'bản mệnh', bi_canh: 'bí cảnh', dong_phu: 'động phủ', luan_hoi: 'luân hồi', dao_lu: 'đạo lữ', kinh_mach: 'kinh mạch', o_tac: 'mở ô kinh mạch', khao_hach: 'khảo hạch nghề', chon_nghe: 'học nghề', vao_tong: 'vào tông môn', mon_quy: 'tông môn', len_bac_tong: 'thăng bậc tông môn', ngu_linh: 'linh thú', bi_phuong: 'bí phương', nguyen_lieu: 'nguyên liệu', thuong_the: 'chữa thương', linh_can: 'linh căn', dau_gia: 'đấu giá', phu_tran: 'phù' };
+function tongGoiY(c) { return im(() => /(?:Hợp nhất là|Nếu vẫn muốn đổi thì) (.+?)(?: hợp nhất)?:/.exec(traTong(c).kl)[1]) ?? null; }
+function traTongNay(c, s) {                                      // tông vừa gợi ý: ở đâu, vào thế nào, tốn gì
+  const t = NGU.tong, x = dsTong(c).find(y => y.d.ten === t); if (!x) return null;
+  if (/\b(tien|linh thach|ton|phi|cach|sao|the nao|dieu kien|can gi|lam gi)\b/.test(s) && !/\bo dau\b/.test(s)) { const e = KT.find(y => y.id === 'vao_tong'); return e ? { ...giaiBai(e, c), diem: 1 } : null; }
+  const n = noiDi(c, x.id, x.d.ten); return tuVan(`${t} ở đâu`, [`${t}: ${cauNoi(n)}.`, canhBao(c, n)], { nhom: [{ ten: 'Bấm tên để đi tới', mon: [{ ten: t, ghi: n.day ? 'ngay chỗ ngươi đứng' : 'đi ' + namDi(n.nam), noi: { slot: n.slot, name: t } }] }], b: ['Tới nơi, bấm sơn môn rồi chọn xin vào, qua khảo nghiệm là được nhận.'], lien: ['vao_tong'] });
+}
 // Nhớ món và con địch vừa nói để câu sau hỏi nối được
-function nhoNgu(kq, y) {
+function nhoNgu(kq, y, c0 = taoC()) {
   const k = kq.khoi[0]; if (!k) return; const ds = (k.nhom ?? []).filter?.(() => true) ?? [], a = Array.isArray(ds) ? ds.flatMap(n => n.mon ?? []) : []; const theo = a.filter(m => m.id).map(m => ({ id: m.id, v: (k.kl ?? '').indexOf(m.ten) })).map(m => ({ ...m, v: m.v < 0 ? 1e6 : m.v })).sort((p, q) => p.v - q.v).map(m => m.id);
   const dsMoi = k.loai === 'xep_hang' ? k.bang.map(m => m.id) : [...new Set(theo)], mon = y?.mon?.id ?? k.item ?? dsMoi[0], dich = y?.dich?.id ?? (k.kieu === 'enemy' ? k.dich : null);
   if (dich) { NGU.dich = dich; NGU.mon = null; } else if (mon) { NGU.mon = mon; NGU.dich = null; } if (dsMoi.length > 1 || k.loai === 'xep_hang') NGU.ds = dsMoi;
+  const s = chuan(kq.cau), e = k.loai === 'bai' ? (k.ngo ? null : KT.find(x => x.id === k.id)) : null; if (y?.mon && !y.noi) NGU.y = s; else if (!y?.noi) NGU.y = '';
+  if (y?.noi && k.loai !== 'bai') return; if (k.loai === 'bai' || k.loai === 'tu_van') NGU.bai = e?.id ?? k.lien?.[0]?.id ?? NGU.bai; if (e && !y?.mon && !y?.dich) NGU.mon = NGU.dich = null;   // câu mới nói chuyện khác thì thôi nhớ món cũ
+  NGU.tong = /^Vào tông nào/.test(k.ten ?? '') || k.id === 'vao_tong' ? tongGoiY(c0) : y?.noi ? NGU.tong : null; NGU.thay = /^Nên thay món nào/.test(k.ten ?? '') ? k.nhom?.[0]?.mon?.[0]?.id : null;
 }
 // --- Gợi ý khi đang gõ, câu gần đây, câu đã ghim. Chỉ lưu trong máy. ---
 const LICH = { doc: () => kho.doc('lich', []), them(q) { q = String(q).trim().slice(0, 120); if (q) kho.ghi('lich', [q, ...LICH.doc().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 12)); }, xoa: () => kho.ghi('lich', []), ghim: () => kho.doc('ghim', []), doiGhim(q) { const a = LICH.ghim(); kho.ghi('ghim', a.includes(q) ? a.filter(x => x !== q) : [q, ...a].slice(0, 12)); return !a.includes(q); } };

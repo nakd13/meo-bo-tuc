@@ -74,8 +74,10 @@ function traDau(c, k) {
     viec: dong.map(x => x.t), ghi: ['Trận nào cũng có thể thua. Rê chuột hoặc giữ vào lựa chọn để xem game đoán thắng thua trước khi nhận.'], lien: ['su_kien', 'chien_dau', 'linh_thach'] });
 }
 // Chỉ nhận khi cả câu chỉ có chừng này chữ, để "luyện đan khó quá", "đổi độ khó" vẫn đi đường cũ
-const CHU_KHO = new Set('game tro choi nay kiep kho khan qua lam lam sao phai the nao gi toi minh ta em tui to vay nhi a thi bay gio cho nen hoai met nan khong duoc cach co cuu giup voi di roi that su wa vai u ma sao cu thay cam rat ad meo oi day het biet bit ko k hk nua de hon bot tho troi muon'.split(' '));
+const CHU_KHO = new Set('game tro choi nay kiep kho khan qua lam lam sao phai the nao gi toi minh ta em tui to vay nhi a thi bay gio cho nen hoai met nan khong duoc cach co cuu giup voi di roi that su wa vai u ma sao cu thay cam rat ad meo oi day het biet bit ko k hk nua de hon bot tho troi muon vcl vl vai vay dien qua the nhe luon ghe that su'.split(' '));
 function nguoiHoi(cau, c) {
+  const gan = thu('Nơi gần nhất', () => traNoiGan(c, cau), null); if (gan) return gan;
+  const ket = thu('Vì sao kẹt', () => hoiKet(cau) && traKet(c, cau), null); if (ket) return ket;
   const s = chuan(cau), w = s.split(' '), dau = String(cau).normalize('NFC').toLowerCase(), coDau = /[à-ỹđ]/i.test(dau), hoiMua = /\b(mua|ban|kiem|lay|doi|o dau|cho nao)\b/.test(s);
   if ((/\bkho\b/.test(s) && (!coDau || /khó/.test(dau)) || /\bde (hon|tho)\b/.test(s) && (!coDau || /dễ/.test(dau))) && w.length > 1 && w.every(x => CHU_KHO.has(x))) return traKho(c);
   if (/\bphu\b/.test(s) && !/dong phu|na di phu|quy tuc phu/.test(s) && /truyen tong|dich chuyen|\btele(port)?\b/.test(s)) return traPhuTele(c);
