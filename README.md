@@ -19,7 +19,7 @@ Mod trợ lý cho game web **Vạn Kiếp Tu Tiên**.
 | `nao/` | Bộ hỏi đáp, cẩm nang, học nghề. Thêm bài viết ở các tệp `2x_kt_*.js`. |
 | `noi/` | Hai tab mới và chỗ nối bộ hỏi đáp vào tab Hỏi Bot. |
 | `dung.mjs` | Ghép ba phần trên thành mod. Mọi chỗ sửa vào `nen/` nằm ở đây. |
-| `ban3/` | Bản phát hành đã ký. Mèo trong game đọc ở đây. |
+| `ban3/` | Bản phát hành đã ký. Mèo trong game đọc ở đây. `ban3/mods/` là các mod khác của Xa Vu. |
 
 ## Ra bản mới
 
@@ -32,6 +32,18 @@ node ra_ban.mjs "Điều mới thứ nhất" "Điều mới thứ hai"
 Lệnh tự tăng số bản, ghép, ký, commit và đẩy lên git. Mèo trong game tự tải về, mở lại game là dùng. Thêm `--thu` để làm hết trừ bước đẩy.
 
 Cần thư mục khóa `.meo-bo-tuc` trong thư mục người dùng. Khóa không bao giờ được nằm trong kho này.
+
+## Ra bản mới cho các mod khác
+
+Mèo tự cập nhật cả Vạn Giới Cảnh Tổng Hợp, Vạn Ma Châu, Nhịp Tu Luyện và Chân Dung NPC (danh sách ở `cac_mod.json`). Sửa mã trong thư mục của mod đó rồi gõ:
+
+```
+node ra_mod.mjs kiep455_chi_so "Điều mới"
+```
+
+Đổi mã mod cho đúng, hoặc `tat-ca`. Lệnh tự tăng số bản, ghi "by Xa Vu", ký, chép zip ra `cai-vao-game`, commit và đẩy.
+
+Trong game, mèo chỉ cập nhật mod đã cài, không tự cài thêm và không bật tắt mod nào. Bản mới lỗi lúc khởi động thì mèo trả lại bản cũ và không tải lại bản đó.
 
 ## Khi Mèo Lão Tổ ra bản mới
 
