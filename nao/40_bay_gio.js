@@ -28,7 +28,7 @@ function bayGio(c) {
   });
   soi('do_cu', () => { const k = (c.kinhMach()?.manh ?? []).filter(x => x?.item && x.item.pham_cap < 8 && (x.item.canh_gioi ?? 0) <= nv.canhGioi - 2); if (k.length) v(3, `Tìm món thay ${k.slice(0, 3).map(x => x.item.ten).join(', ')}${k.length > 3 ? `… (${k.length} món)` : ''}.`, 'Đồ kém cảnh giới từ hai bậc: chiêu bị chặn sức, hiệu ứng yếu hẳn.', 'chon_do'); });
   soi('ngu', () => { if ((nv.familiars ?? []).length && !nv.petSlot && !nv.familiarSlots?.some?.(Boolean)) v(3, 'Đeo một con linh thú (phím P).', 'Có nuôi mà chưa cho ra trận.', 'ngu_linh'); });
-  soi('vao_tong', () => { if (!run.tongMon && nv.canhGioi >= 1) v(3, 'Xin vào một tông môn.', 'Bảo khố tông dễ có đan đột phá hơn chợ.', 'vao_tong'); });
+  soi('vao_tong', () => { if (!run.tongMon) v(3, 'Xin vào một tông môn.', nv.canhGioi >= 1 ? 'Tu yên hơn, ngồi được nhiều năm liền, và đổi được tâm pháp, đan đột phá bằng cống hiến.' : 'Phàm Nhân cũng xin được: Song linh căn trở lên vào miễn phí, kém hơn thì dâng 50 linh thạch làm tạp dịch. Lắp công pháp trước khi đi.', 'vao_tong'); });
   soi('mod', () => { if (!coMod(MOD_VG)) return; const f = run.flags ?? {}; if (!f.ht_bat) v(3, 'Mở bảng Hệ Thống của mod Vạn Giới và liên kết.', 'Mỗi năm điểm danh một lần có thưởng.', 'vg_he_thong'); else if (typeof f.ht_nam_diem_danh === 'number' && Math.floor(run.nam) > Math.floor(f.ht_nam_diem_danh)) v(3, 'Điểm danh Hệ Thống năm nay.', '', 'vg_he_thong'); });
   for (const s of SOI_THEM) for (const x of thu(s.ten, () => s.soi(c), []) ?? []) ra.push(x);
   return ra.sort((a, b) => a.muc - b.muc);

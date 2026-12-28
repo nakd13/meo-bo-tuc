@@ -3,7 +3,7 @@ const boKyHieu = s => String(s ?? '').replace(/[\uE000-\uF8FF]/g, '').trim();
 const daMo = (c, slot) => goi('world/suong', 'slotDaMo', c.ctx, slot) !== false;
 const conBaoLau = y => y < .09 ? 'vài ngày' : namDi(y).replace('khoảng ', 'chừng ');
 const LOC_QUANH = [['tat', 'Tất cả'], ['su_kien', 'Sự kiện'], ['mua_ban', 'Tiệm, chợ, nghề'], ['bi_canh', 'Bí cảnh'], ['the_cuc', 'Thế cục'], ['viec', 'Chuyện dở, việc tông'], ['nguoi', 'Người quen']];
-const MUC_NGUY = { an_toan: ['Có đánh nhau, ngươi chắc thắng.', 0], ngang_suc: ['Có đánh nhau, thắng được nhưng dễ bị thương.', 1], hiem: ['Nguy hiểm: dự đoán ngươi thua.', 2], tu_dia: ['Tử địa: kẻ ở đó mạnh hơn ngươi nhiều, đừng tới.', 2], unknown: ['Có đánh nhau, chưa rõ sức kẻ địch.', 1] };
+const MUC_NGUY = { an_toan: ['Có đánh nhau, ngươi chắc thắng.', 0], ngang_suc: ['Có đánh nhau, thắng được nhưng dễ bị thương.', 1], hiem: ['Nguy hiểm: dự đoán ngươi thua.', 2], tu_dia: ['Tử địa: kẻ ở đó mạnh hơn ngươi nhiều, đừng tới.', 2], unknown: ['Có đánh nhau và thần thức không dò ra sức địch. Coi như đánh là thua.', 2], chua_ro: ['Có đánh nhau, chưa rõ sức kẻ địch.', 1] };
 
 // Dự đoán của chính game cho một trận đánh yêu thú ở nơi khác. dau: con đầu đàn.
 function doanTran(c, slot, id, { dau = false, enc } = {}) {
@@ -43,7 +43,7 @@ function dsQuanh(c) {
       if (!d.an) {
         const t = e.tags?.canh_gioi; if (t && (t[0] > 0 || t[1] < c0() - 1)) { x.cg = `Dành cho ${cgSK(e)}`; if (cg < t[0]) x.duoi = true; }
         const dich = e.kind === 'chien_dau' ? Object.values(n.vars ?? {}).find(v => typeof v === 'string' && im(() => TT.content.enemies.get(v)?.loai === 'yeu_thu')) : null;
-        x.nguy = e.kind === 'chien_dau' ? MUC_NGUY[dich ? doanTran(c, n.slot, dich, { enc: { id: e.id, slot: n.slot, vars: n.vars, nodeFlags: {} } }) ?? 'unknown' : 'unknown'] : [].concat(e.tags?.tinh_chat ?? []).includes('nguy_hiem') ? ['Có thể gặp nguy hiểm.', 1] : null;
+        x.nguy = e.kind === 'chien_dau' ? MUC_NGUY[dich ? doanTran(c, n.slot, dich, { enc: { id: e.id, slot: n.slot, vars: n.vars, nodeFlags: {} } }) ?? 'chua_ro' : 'chua_ro'] : [].concat(e.tags?.tinh_chat ?? []).includes('nguy_hiem') ? ['Có thể gặp nguy hiểm.', 1] : null;
       }
       ra.push(x);
     }

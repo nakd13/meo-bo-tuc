@@ -16,7 +16,7 @@ KT.push(
   tu: 'Bắt đầu một nghề, luyện ở đâu; luyện tay nghề ở chỗ nào; học tay nghề; bắt đầu làm nghề; học nghề ở đâu; luyện chế ở đâu; bắt đầu nghề thế nào; mở nghề; cách vào nghề; nút luyện chế; luyện chế không bấm được; muốn học nghề; thuê lò; chỗ luyện chế; làm sao luyện đồ; chế tạo đồ; craft; nơi luyện tốt; sao không luyện được; chưa có nghề; xin học nghề; phím l',
   kl: 'Học một bí phương là vào nghề. Rồi cần dụng cụ (lò, đỉnh, bút), nguyên liệu và một chỗ luyện.',
   tt: c => c.dongChoLuyen(),
-  b: ['Xin chép bí phương đầu tiên: đan ở Y quán, luyện bảo ở Lò rèn, phù và trận ở Phường thị tu sĩ hoặc tông môn (phù còn chép được ở Miếu thờ).',
+  b: ['Xin chép bí phương đầu tiên: đan ở Y quán, luyện bảo ở Lò rèn, phù và trận ở Phường thị tu sĩ hoặc tông môn (phù còn học và thi lần đầu được ở Miếu thờ).',
     'Mua dụng cụ rẻ nhất: chừng 12 tới 18 linh thạch, đeo vào hàng Trang bị.',
     'Bấm Luyện chế (L), chọn bí phương, xem tỉ lệ hỏng, chọn lửa nhỏ cho mẻ đầu.',
     'Chỗ luyện tốt nhất: phòng nghề trong tông (Đan phòng, Khí phòng, Phù đường, Trận các) hoặc Địa hỏa thất ở Phường thị tu sĩ. Rồi tới động phủ. Đứng ở sơn môn mà bấm L thì chỉ như thường. Ngoài hoang dễ hỏng và bị để ý.'],

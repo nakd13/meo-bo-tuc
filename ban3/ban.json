@@ -1,9 +1,11 @@
 {
- "ver": "3.0.7",
+ "ver": "3.0.8",
  "moi": [
-  "Sửa khoảng 60 câu chưa đúng trong Sổ tay, soát lại bằng cách chạy thử game: tăng thọ, đột phá hỏng, trận tâm ma, chữa thương, môn quy, hạn về núi, bí cảnh, đi đường",
-  "Bài Đạo chướng có bảng 24 sự kiện, ghi sẵn câu phải bấm để phá",
-  "Bảng đặc sản từng nước hiện lại, thêm sự kiện Tọa trấn biên ải",
-  "Bài lưu game chỉ đúng nút khi báo thiếu mod"
+  "Sửa phần đánh nhau theo hơn 3.000 trận chạy thử: khi nào chắc thua, bỏ chạy ném đồ thế nào, đồ cũ yếu đi bao nhiêu, đốt thọ lúc nào đáng",
+  "Nhắc bật cho máy dùng đan khi tự chiến đấu, vì game tắt sẵn",
+  "Trảm tâm ma: nói rõ cần mấy chiêu, nhìn dòng nào trên màn để biết thắng",
+  "Người mới: nhắc xin vào tông từ Phàm Nhân, không bảo tới nơi viền xanh nữa",
+  "Quanh đây: không dò ra sức địch thì báo coi như thua",
+  "Đính chính vài câu của 3.0.7: Triều Khư, Cầu phẩm, đánh thay lôi đài, thiếp tiến cử"
  ]
 }

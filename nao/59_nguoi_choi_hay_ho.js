@@ -60,7 +60,7 @@ function traPhuTele(c) {
 }
 // Trận đánh có thưởng ở trấn, thành. Người chơi hay gọi tắt "đấu chứng", "biên ải", "lôi đài"
 const DAU = { chung: [['vt_kd_chung_uoc', 'thắng thì được linh thạch và thêm chút tu vi']], ai: [['bc_tl_cg_bien_ai_cau_vien', 'đánh hai con yêu thú, thắng thì được linh thạch và danh vọng, không có tu vi'], ['vt_kd_tran_bien', 'lên tường một mùa thì được nhiều linh thạch, chút tu vi và danh vọng; mỗi nơi 3 năm một lần']],
-  dai: [['loi_dai_treo_thuong', 'đặt cược, thắng liền ba người thì lấy cả hũ tiền, không chết người'], ['dau_truong_ngam', 'đặt cược đánh yêu thú, qua một con ăn gấp đôi, qua cả ba ăn gấp tám, nhưng đánh thật: đang trọng thương mà thua là chết'], ['loi_dai_danh_thay', 'đặt cọc rồi đánh thay thương hội; phải bấm Rút lui mới cầm tiền, thua trận hai là mất cả công trận đầu lẫn cọc']] };
+  dai: [['loi_dai_treo_thuong', 'đặt cược, thắng liền ba người thì lấy cả hũ tiền, không chết người'], ['dau_truong_ngam', 'đặt cược đánh yêu thú, qua một con ăn gấp đôi, qua cả ba ăn gấp tám, nhưng đánh thật: đang trọng thương mà thua là chết'], ['loi_dai_danh_thay', 'đặt cọc rồi đánh thay thương hội ba trận; thắng cả ba thì công cao nhất, muốn chắc thì bấm Rút lui sau mỗi trận thắng; thua trận hai là mất cả cọc lẫn công']] };
 function traDau(c, k) {
   const thuTu = k === 'dai' ? ['dai', 'chung', 'ai'] : k === 'ai' ? ['ai', 'chung', 'dai'] : ['chung', 'ai', 'dai'], cg = c.nv.canhGioi, quanh = thu('Quanh đây', () => dsQuanh(c), []) ?? [];
   const NOI = { tran: 'trấn', thanh: 'thành', kinh_do: 'kinh đô', thanh_tri: 'thành trấn' }, dong = [];
