@@ -16,6 +16,7 @@ sua('số bản', `const VER_GOC = '${nenPB}';`, `const VER_GOC = '${PB}';`);
 sua('nhận lỗi của mình', '/mods\\/ho_tro/.test(x)', '/mods\\/meo_bo_tuc/.test(x)');
 sua('kho bản lùi riêng', "moDb('htt-cap-nhat',1", "moDb('mbt-cap-nhat',1");
 sua('nhãn nguồn', "label:'ho-tro-tan-thu'", "label:'meo-bo-tuc'");
+sua('hệ số bế quan khi cạn lịch luyện', "thu(()=>K('progress/lich_luyen').HE_SO_NGUNG_TRE,0.3)", "thu(()=>K('progress/lich_luyen').HE_SO_NGUNG_TRE_BE_QUAN,0.5)");
 // Lần đầu chạy: chép cài đặt từ Trợ Lý Mèo nếu máy này từng dùng, trừ phần cập nhật và đếm
 sua('chép cài đặt cũ', 'const VA_ID=TOI.id;', `const VA_ID=TOI.id;
 try{const A='mod:ho_tro_tan_thu_hd:',B='mod:'+VA_ID+':';if(localStorage.getItem(B+'cfg')==null&&localStorage.getItem(A+'cfg')!=null)for(const k of Object.keys(localStorage))if(k.startsWith(A)&&!/^(capnhat|khoa|may|dem|ngay|bam|gui|tatXa|loi|boqua)/.test(k.slice(A.length)))localStorage.setItem(B+k.slice(A.length),localStorage.getItem(k));
