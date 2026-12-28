@@ -28,6 +28,10 @@ sua('dòng tên trên đầu bảng', "'v'+VER);v.className='htt-so-ban'", "'v'+
 sua('ghi công ở tab Ủng hộ', "a.append(el('div',S.txt+';text-align:center',_L[2121]));", `a.append(card(NN==='en'?'Credits':'Nguồn gốc bản này',NN==='en'?'Built on Cat Assistant ${nenPB} by Mèo Lão Tổ. Upgrade by Xa Vu. Tips on this page go to Mèo Lão Tổ.':'Bản gốc: Trợ Lý Mèo ${nenPB} của Mèo Lão Tổ. Upgrade by Xa Vu. Tiền ủng hộ ở trang này vào thẳng Mèo Lão Tổ.','lam'));
 a.append(el('div',S.txt+';text-align:center',_L[2121]));`);
 
+// Chủ mod dùng riêng nên bỏ thanh Ủng hộ ở đầu bảng; mục Ủng Hộ và ghi công Mèo Lão Tổ trong tab Thêm vẫn còn
+sua('ẩn thanh ủng hộ', 'const qc=safe(()=>{const ds=muaDs();', 'const qc=safe(()=>{return null;const ds=muaDs();');
+sua('câu trả lời về thanh ủng hộ', "const qc=()=>mot(_L[5031],'',[_L[5032]],[],[['uh']]);", "const qc=()=>mot(_L[5031],'',[NN==='vi'?'Bản này đã bỏ thanh Ủng hộ ở đầu bảng. Muốn ủng hộ Mèo Lão Tổ thì mở mục Ủng Hộ trong tab Thêm.':_L[5032]],[],[['uh']]);");
+
 // --- Cắt mọi đường nối về tác giả gốc: không đếm lượt, không gửi thư, không nhận công tắc từ xa ---
 sua('hộp thư', "const HOP_THU = 'https://tro-ly-meo-hop-thu.anhluanqn1992.workers.dev/';", "const HOP_THU = '';");
 sua('công tắc từ xa', 'async function docTatXa(){try{', 'async function docTatXa(){return;try{');

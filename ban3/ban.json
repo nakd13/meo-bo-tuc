@@ -1,10 +1,9 @@
 {
- "ver": "3.0.1",
+ "ver": "3.0.2",
  "moi": [
-  "Hiện ảnh món trong Hỏi Bot Mèo và Học nghề",
-  "Rê chuột, chạm hoặc giữ lì vào món để xem chỉ số",
-  "Hiểu câu 'hỏa gì hợp với tôi' và 'món nào hợp với tôi', trả lời theo đúng nhân vật",
-  "Bảng xếp hạng món hiện đủ",
+  "Bỏ thanh Ủng hộ modder ở đầu bảng",
+  "Hiện ảnh món trong Hỏi Bot Mèo và Học nghề; rê chuột, chạm hoặc giữ lì để xem chỉ số",
+  "Hiểu câu 'hỏa gì hợp với tôi', trả lời theo đúng nhân vật",
   "Bỏ nhãn 'Đã cài 5.6.6' hiện sai"
  ]
 }
