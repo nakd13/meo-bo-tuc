@@ -18,7 +18,9 @@ sua('kho bản lùi riêng', "moDb('htt-cap-nhat',1", "moDb('mbt-cap-nhat',1");
 sua('nhãn nguồn', "label:'ho-tro-tan-thu'", "label:'meo-bo-tuc'");
 // Lần đầu chạy: chép cài đặt từ Trợ Lý Mèo nếu máy này từng dùng, trừ phần cập nhật và đếm
 sua('chép cài đặt cũ', 'const VA_ID=TOI.id;', `const VA_ID=TOI.id;
-try{const A='mod:ho_tro_tan_thu_hd:',B='mod:'+VA_ID+':';if(localStorage.getItem(B+'cfg')==null&&localStorage.getItem(A+'cfg')!=null)for(const k of Object.keys(localStorage))if(k.startsWith(A)&&!/^(capnhat|khoa|may|dem|ngay|bam|gui|tatXa|loi|boqua)/.test(k.slice(A.length)))localStorage.setItem(B+k.slice(A.length),localStorage.getItem(k));}catch(e){}`);
+try{const A='mod:ho_tro_tan_thu_hd:',B='mod:'+VA_ID+':';if(localStorage.getItem(B+'cfg')==null&&localStorage.getItem(A+'cfg')!=null)for(const k of Object.keys(localStorage))if(k.startsWith(A)&&!/^(capnhat|khoa|may|dem|ngay|bam|gui|tatXa|loi|boqua)/.test(k.slice(A.length)))localStorage.setItem(B+k.slice(A.length),localStorage.getItem(k));
+// bản "đang chờ mở lại" chỉ đúng khi chính mèo này đã cài nó; dòng chép nhầm từ Trợ Lý Mèo thì bỏ
+const c=JSON.parse(localStorage.getItem(B+'cfg')||'null');if(c&&c.cnCho&&(JSON.parse(localStorage.getItem(B+'capnhat')||'null')||{}).toi!==c.cnCho.ver){delete c.cnCho;localStorage.setItem(B+'cfg',JSON.stringify(c));}}catch(e){}`);
 sua('tên trong mọi câu chữ', 'function HTT_CORE(INFO){', `for(let i=0;i<_L.length;i++)if(typeof _L[i]==='string')_L[i]=_L[i].replace(/Trợ Lý Mèo( 5\\.0)?|Cat Assistant( 5\\.0)?/g,'Mèo Bổ Túc').replace(/Chỉ đếm số máy đang chơi[^.]*\\./,'Bản này không đếm, không gửi gì đi.');
 ${NAO()}
 function HTT_CORE(INFO){`);
@@ -41,6 +43,9 @@ sua('nối não', 'const m=HTT_CORE({goc:VER_GOC', "try{if(MB_LOI)throw MB_LOI;M
 sua('hai tab mới', 'const VIEWS={', 'const VIEWS={\n' + D('noi', 'tab_moi.js').replace(/^\/\/.*\n/gm, ''));
 sua('tab Học nghề', "{k:'pb',ten:_L[528]", "{k:'mbnghe',ten:'Học nghề',ic:'x_leaf',v:'mbnghe',whole:true,show:()=>NN==='vi'},\n{k:'pb',ten:_L[528]");
 sua('tab Cẩm nang', "{k:'sl',ten:_L[544]", "{k:'mbcam',ten:'Cẩm nang',ic:'x_list',v:'mbcam',whole:true,show:()=>NN==='vi'},\n{k:'sl',ten:_L[544]");
+sua('giữ lì vào ảnh món để xem chỉ số', 'hoverMo(w,()=>showTip(w,itemTipNode(id)));\n', 'hoverMo(w,()=>showTip(w,itemTipNode(id)));mbGiu(w,()=>showTip(w,itemTipNode(id)));\n');
+sua('ảnh món ở từng dòng trả lời', 'const dongChu=(d)=>{const m1=', 'const dongChu=(d)=>mbAnhDong(dongChu0(d),d);const dongChu0=(d)=>{const m1=');
+sua('ảnh món ở tên thẻ', "if(t.tieu!==cau)h.append(el('div','hb-tieu',t.tieu));", "{const an=mbAnhTen(t);if(an)h.append(an);else if(t.tieu!==cau)h.append(el('div','hb-tieu',t.tieu));}");
 sua('bọc bộ trả lời', 'const botDong=()=>{', D('noi', 'bot.js').replace(/^\/\/.*\n/gm, '') + 'const botDong=()=>{');
 sua('dùng bộ đã bọc', 'BOT.k=veHoiBot(p,taoHoiBot({', 'BOT.k=veHoiBot(p,mbGhep(taoHoiBot({');
 sua('đóng ngoặc bộ bọc', 'diem:()=>TT.state().meta.diemLuanHoi}}),{canh:botCanh', 'diem:()=>TT.state().meta.diemLuanHoi}})),{canh:botCanh');

@@ -11,7 +11,7 @@ function theMon(x) {
   return [{ t: `${x.hang}. ${x.ten}: ${sachChu(x.so)}`, mon: x.id, ten: x.ten }, DONG('   ' + [x.pham, 'cần ' + x.cg, duoc, x.ta ? 'đồ tà, dễ bị lộ' : '', x.hon].filter(Boolean).join(' · ')), x.nguon ? DONG('Lấy ở: ' + x.nguon.join(' ')) : null].filter(Boolean);
 }
 function doiThe(k) {
-  const the = { tieu: k.ten ?? '', phu: '', dong: [], goi: [], mon: [] }, d = the.dong, them = (...a) => d.push(...a.flat().filter(x => x && x.t));
+  const the = { tieu: k.ten ?? '', phu: '', dong: [], goi: [], mon: [] }, d = the.dong, them = (...a) => d.push(...a.flat(3).filter(x => x && x.t));
   if (k.gan1?.length) the.phu = `Không có tên đúng như đạo hữu gõ. Mèo đoán đạo hữu hỏi về ${lietKe(k.gan1)}.`; else if (k.gan) the.phu = 'Không có tên đúng như đạo hữu gõ, đây là tên gần giống nhất.';
   if (k.loai === 'xep_hang') {
     the.tieu = `Xếp hạng ${k.y.tenNhom} theo ${k.cot.toLowerCase()}`; them(DAM(k.kl1), DONG(k.kl2), k.bang.map(theMon));
@@ -40,11 +40,15 @@ function doiThe(k) {
     if (k.ngo) the.phu = 'Có lẽ đạo hữu muốn hỏi chủ đề này.';
     them(DAM(k.kl), k.tt.map(x => DONG('▸ ' + x)), bangDong(k.bang), soThuTu(k.b)); if (k.vi) them(DAM('Vì sao'), DONG(k.vi)); the.goi.push(...k.lien.map(maBai));
   }
-  return the;
+  the.tieu = xung(the.tieu); return the;
 }
+// "Hỏa gì hợp với tôi", "nên dùng hỏa nào": chữ hỏa đứng một mình là hỏi dị hỏa (không đụng "hệ hỏa nào", "địa tâm hỏa")
+const goiLua = cau => { const s = sach(cau), m = /^(?:(?:tôi|ta|mình|em|toi|minh)\s)?(?:(?:nên|thì|nen|thi)\s)?(?:(?:dùng|chọn|đeo|nuôi|luyện hóa|kiếm|lấy|dung|chon|deo|nuoi|luyen hoa|kiem|lay)\s)?(?:(?:loại|ngọn|loai|ngon)\s)?(hỏa|hoa)\s(gì|nào|gi|nao)(?=\s|$)/.exec(s); if (!m || m[1] === 'hoa' && !/(^|\s)(hợp|hop)(\s|$)/.test(s)) return cau; const i = m[0].length - m[1].length - m[2].length - 1; return (s.slice(0, i) + 'dị ' + s.slice(i)).replace('dị hoa', 'dị hỏa'); };
+// "Linh thú nào hợp với tôi" cùng nghĩa với "nên nuôi linh thú nào": đổi về cách hỏi mà bộ chọn món đã hiểu, và không dính sang món vừa hỏi trước đó
+const goiHop = cau => { const m = /^(.+?) (?:nào|gì|nao|gi)(?: (?:thì|là|thi|la))? (?:hợp|hop)(?: (?:nhất|nhat))?(?: (?:với|voi))? (?:tôi|toi|ta|mình|minh|em|tớ|tui)(?: (?:nhất|nhat|vậy|thế|nhỉ|ạ|bây giờ|lúc này))?$/.exec(sach(cau)), x = m?.[1]; if (!x || /^(?:món|cái|con|đồ|mon|cai|do|tông|tông môn|tong|tong mon|môn phái|nghề|nghe)$/.test(x)) return cau; return /linh thú|linh thu|trứng|^thú/.test(x) ? 'nên nuôi linh thú nào' : `nên dùng ${x.replace(/^(?:chiêu thức|chiêu|chieu)$/, 'đấu pháp').replace(/^kiếm$/, 'phi kiếm')} nào`; };
 // Hỏi não: trả null khi không chắc, để phần nền trả lời. nho: nhớ câu này cho câu nối "nó mua ở đâu"
 function hoiNao(cau, { nho = true } = {}) {
-  const k = thu('Hỏi não', () => traLoi(cau, undefined, { nho }), null); if (!k?.khoi?.length) return null;
+  const k = thu('Hỏi não', () => traLoi(goiHop(goiLua(cau)), undefined, { nho }), null); if (!k?.khoi?.length) return null;
   const d = k.khoi[0], the = k.khoi.map(doiThe).filter(x => x.dong.length); if (!the.length) return null;
   const co = new Set(the.flatMap(t => t.goi.map(g => g.hoi))); the[the.length - 1].goi.push(...k.goiY.filter(x => !co.has(x.ten)).map(maBai));
   return { the, loai: d.loai, diem: d.diem ?? 1, ngo: !!d.ngo, gan: !!(d.gan || d.gan1?.length) };
