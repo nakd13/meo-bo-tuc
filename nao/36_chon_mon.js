@@ -13,6 +13,8 @@ const dangLap = c => new Set(manhLuoi(c).map(x => x.i.id));
 const dangDung1 = (c, id) => dangLap(c).has(id) || Object.values(c.nv.trangBi ?? {}).includes(id) || c.nv.fire?.id === id || c.nv.natal?.item === id;
 // Kiếm món này dễ tới đâu. 0: có rồi, 1: tự chế được, 2: tiệm có bán, 3: đấu giá hoặc tông mình, 5: khó. Không hỏi "tiệm nào gần đây" vì tính chậm.
 const NHO_LAY = { n: '', m: new Map() };
+// Món Tiên phẩm trở lên chỉ có ở Phân hội Vạn Bảo: kệ đổi theo năm, một món đích danh chừng 200 năm mới gặp, và bán đắt hơn giá gốc
+const chiVanBao = (shop, i) => i.pham_cap >= 6 && !!shop?.shops?.length && shop.shops.every(s => /Vạn Bảo/.test(s)), giaVanBao = i => (i.gia ?? 0) * hang('economy.HIGH_GRADE_MARKUP', 1.8);
 function deLay(c, i) {
   const khoa = [c.run.id ?? '', c.run.nam, c.run.viTri, c.nv.linhThach, TT.content.items.size].join('|'); if (NHO_LAY.n !== khoa) { NHO_LAY.n = khoa; NHO_LAY.m.clear(); }
   if (NHO_LAY.m.has(i.id)) return NHO_LAY.m.get(i.id);
@@ -21,6 +23,7 @@ function deLay(c, i) {
   if (dangDung1(c, i.id)) r = { muc: 0, cau: 'ngươi đang dùng' };
   else if (co > 0) r = { muc: 0, cau: `có sẵn ${so(co, 0)} trong túi` };
   else if (biet) r = { muc: 1, cau: `tự chế được bằng nghề ${tenNghe(biet.nghe)}` };
+  else if (chiVanBao(shop, i)) { const g = giaVanBao(i); r = { muc: 4, cau: `chỉ ${shop.shops[0]} thỉnh thoảng có, một món đích danh thì rất lâu mới gặp, giá chừng ${so(g, 0)} linh thạch${g > (nv.linhThach ?? 0) ? `, còn thiếu ${so(g - nv.linhThach, 0)}` : ''}`, dat: g > (nv.linhThach ?? 0) }; }
   else if (shop?.shops?.length) r = { muc: 2, cau: `${lietKe(shop.shops.slice(0, 2), 'hoặc')} có lúc bán, giá gốc ${so(gia)} linh thạch${thieu}`, dat: !!thieu };
   else if (shop?.auctions?.length) r = { muc: 3, cau: `có lúc lên đấu giá ở ${shop.auctions[0]}, giá gốc ${so(gia)} linh thạch${thieu}`, dat: !!thieu };
   else if (tong?.text) r = { muc: 3, cau: 'đổi bằng cống hiến ở tông có món này' };

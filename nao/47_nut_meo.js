@@ -49,7 +49,7 @@ function veSoAn(h, c) {
   const k = c.kinhMach(), t = goi('combat/sheet', 'playerSheet', c.nv, TT.content), b = k?.biDong ?? {}, r = [['Tốc độ tu luyện chung', '×' + so(goi('character/character', 'tocDoTuLuyen', c.nv, TT.content))]];
   if (t) r.push(['Khí huyết', so(t.maxHp, 0)], ['Pháp lực', so(t.spellPower, 0)], ['Linh lực mỗi lượt / tối đa', t.spiritPerTurn > 1e4 ? 'dùng không hết' : `${so(t.spiritPerTurn, 1)} / ${so(t.spiritMax, 0)}`], ['Thân pháp (ra tay trước)', so(t.speed, 0)], ['Thần thức khi đánh', so(t.sense, 0)]);
   for (const [x, n, d] of SO_AN) if (b[x]) r.push([n, d ? '+' + pt(b[x]) : so(b[x])]);
-  const y = tocDi(c); if (y) r.push(['Tốc độ đi đường', '×' + so(y.toc)]); const ll = goi('progress/lich_luyen', 'namLichLuyenCon', c.nv); if (ll !== undefined) r.push(['Lịch luyện còn đủ bế quan', nam(ll)]); h.append(bang([['Con số', 'Của ngươi'], ...r]));
+  const y = tocDi(c); if (y) r.push(['Tốc độ đi đường', '×' + so(y.toc)]); const ll = namLL(c); if (ll !== undefined) r.push(['Lịch luyện còn đủ bế quan', nam(ll)]); h.append(bang([['Con số', 'Của ngươi'], ...r]));
 }
 function veTin(h) { const a = tinTuc.doc(); h.append(a.length ? el('ul', '', a.slice(0, 25).map(x => el('li', '', `Năm ${so(Math.floor(x.n), 0)}: ${x.t}`))) : el('p', 'mbt-mo', 'Chưa có tin nào trong kiếp này.')); }
 // ----- Dòng mách nước trong ô thông tin món đồ của game -----

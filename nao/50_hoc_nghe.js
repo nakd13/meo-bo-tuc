@@ -14,7 +14,7 @@ const phamCua = d => im(() => TT.content.items.get(d.ra).pham_cap, 1) ?? 1;
 const giaCua = id => im(() => TT.content.items.get(id).gia, 0) ?? 0;
 function congThucTom(c, n, d) {
   const i = TT.content.items.get(d.ra), tui = c.nv?.tuiDo ?? {}, chu = (d.chu ?? []).map(x => ({ id: x.id, ten: ten(x.id), so: x.so, co: tui[x.id] ?? 0 }));
-  const von = chu.reduce((a, x) => a + giaCua(x.id) * x.so, 0) + (d.linh_thach ?? 0), sp = im(() => dfNghe(n).so[0], 1) ?? 1;
+  const von = chu.reduce((a, x) => a + giaCua(x.id) * x.so, 0) + (d.linh_thach ?? 0), sp = im(() => (d.so ?? dfNghe(n).so)[1], 1) ?? 1;
   const p = c.nv ? im(() => L('progress/crafting').previewCraft(c.ctx, { dp: d.id, phu: [], hoa: 'on', soMe: 1 }, goi('progress/craft_base', 'localVenue', c.ctx))) : null;
   return { id: d.id, ra: d.ra, ten: i?.ten ?? d.ten, pham: i?.pham_cap ?? 1, dung: i?.mo_ta ?? '', chu, phu: (d.phu ?? []).map(x => `${x.so ?? 1} ${(L('kernel/labels')?.TEN_LOAI_ITEM?.[x.loai] ?? 'phụ liệu').toLowerCase()} ${x.pham ? tenPham(x.pham) + ' trở lên' : ''}`.trim()), tien: d.linh_thach ?? 0, von, gia: (i?.gia ?? 0) * sp, so: sp, hong: p?.fail, du: chu.every(x => x.co >= x.so) };
 }
@@ -35,7 +35,7 @@ function hocNghe(c, n) {
       if (chan && !chan.length) ke.unshift(`Đi khảo hạch lên ${tenBac(n, bac + 1)}: đủ điều kiện rồi.${phi ? ` Lệ phí ${so(phi)} linh thạch.` : ''}${odds?.pass ? ` Dùng lửa nhỏ, tỉ lệ đỗ chừng ${pt(odds.pass)}.` : ''}`);
       else if (tl) {
         const m = luyen[0], con = Math.max(0, tl.kinhNghiem - (st.kinhNghiem ?? 0));
-        if (con > 0 && m) { const f = hang('crafting.CRAFT_FIRE.on.exp', .75), h = m.hong ?? .3, moi = m.pham * f * (h * .5 + (1 - h) * 1.5) * (m.pham === tran ? 1 : m.pham > tran ? 1.5 : bac === 0 ? 1 : .25); ke.push(`Luyện ${m.ten} bằng lửa nhỏ${m.hong !== undefined ? ` (hỏng chừng ${pt(m.hong)})` : ''}. Còn thiếu ${so(con, 0)} kinh nghiệm, ước chừng ${Math.max(1, Math.ceil(con / moi))} mẻ.`); if (m.pham < tran && goiY[0]) ke.push(`Món này dễ hơn tay nghề nên lên chậm. Học thêm món ${tenPham(tran)}: ${goiY[0].ten}.`); const thieu = m.chu.filter(x => x.co < x.so); if (thieu.length) ke.push(`Còn thiếu nguyên liệu: ${thieu.map(x => `${x.ten} (có ${x.co}/${x.so})`).join(', ')}.`); }
+        if (con > 0 && m) { const f = hang('crafting.CRAFT_FIRE.on.exp', .75), h = m.hong ?? .3, moi = m.pham * f * (h * .5 + (1 - h) * 1.5) * (m.pham === tran ? 1 : m.pham > tran ? 1.5 : bac === 0 ? 1 : m.pham === tran - 1 ? .25 : 0); ke.push(`Luyện ${m.ten} bằng lửa nhỏ${m.hong !== undefined ? ` (hỏng chừng ${pt(m.hong)})` : ''}. Còn thiếu ${so(con, 0)} kinh nghiệm, ${moi > 0 ? `ước chừng ${Math.max(1, Math.ceil(con / moi))} mẻ` : 'nhưng món này quá dễ so với tay nghề, luyện bao nhiêu cũng không lên'}.`); if (m.pham < tran && goiY[0]) ke.push(`Món này dễ hơn tay nghề nên lên chậm. Học thêm món ${tenPham(tran)}: ${goiY[0].ten}.`); const thieu = m.chu.filter(x => x.co < x.so); if (thieu.length) ke.push(`Còn thiếu nguyên liệu: ${thieu.map(x => `${x.ten} (có ${x.co}/${x.so})`).join(', ')}.`); }
         if (nv.canhGioi < tl.canhGioi) ke.push(`Lên ${tenCG(tl.canhGioi)} rồi mới thi bậc kế được.`);
       } else ke.push('Đã tới bậc cao nhất của nghề này.');
     }

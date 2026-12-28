@@ -70,6 +70,6 @@ const xuat = { nguoiHoi, PB, KT, TT: () => TT, TINH_TRANG, LOI_DOC, timChuDe, hi
 return {
   // Chỉ nhận tt, mod; không đăng ký bảng, phím, nút, vé hay tự cập nhật nào: những thứ đó phần nền lo.
   noi(tt, mod, heLoTu) { TT = tt; MOD = mod; if (heLoTu) HE_LO = heLoTu; if (im(() => localStorage.getItem('mod:' + ID + ':thu') === '1', false)) window.__mbt = xuat; },
-  hoi: hoiNao, hoiMa: hoiMaNao, camNang, timBai: timCam, nghe: ngheCua, soBai: () => dangDung().length, hong: () => TINH_TRANG.filter(x => !x.ok).map(x => x.ten + ': ' + x.loi),
+  hoi: hoiNao, hoiMa: hoiMaNao, camNang, timBai: timCam, nghe: ngheCua, soBai: () => dangDung().length, aiCon: nv => aiCon(nv), namLL: () => namLL(taoC()), nghia: v => TN_DUNG[chuan(v.ten)] ?? v.nghia, hong: () => TINH_TRANG.filter(x => !x.ok).map(x => x.ten + ': ' + x.loi),
 };
 })(); } catch (e) { MB_LOI = e; }

@@ -64,7 +64,7 @@ const DOC = {
   dongTho(c) { const m = goi('character/character', 'thoNguyenToiDa', c.nv); return m ? `Ngươi ${so(c.nv.tuoi, 0)} tuổi, thọ tối đa ${so(m, 0)}, còn ${nam(m - c.nv.tuoi)}.` : ''; },
   dongLinhKhi(c) { const b = c.beQuan(); return b?.linhKhi ? `Nơi ngươi đứng (${b.ten}): linh khí ${b.linhKhi.ten}. ${b.linhKhi.loi ?? ''}` : ''; },
   dongBeQuan(c) { const b = c.beQuan(); if (!b) return ''; return [b.chan ? 'Chưa bế quan được: ' + b.chan + '.' : `Bế quan tại ${b.ten}: ${so(b.tuViNam, 1)} tu vi mỗi năm, tối đa ${nam(b.namToiDa)}.`, b.doYen ? `Độ yên: ${b.doYen}.` : ''].filter(Boolean); },
-  dongLichLuyen(c) { const x = goi('progress/lich_luyen', 'lichLuyen', c.nv), m = goi('progress/lich_luyen', 'lichLuyenToiDa', c.nv.canhGioi), n = goi('progress/lich_luyen', 'namLichLuyenCon', c.nv); return x === undefined ? '' : `Lịch luyện: ${so(x, 1)}/${so(m, 0)}${n ? `, đủ cho chừng ${nam(n)} bế quan` : ''}.`; },
+  dongLichLuyen(c) { const x = goi('progress/lich_luyen', 'lichLuyen', c.nv), m = goi('progress/lich_luyen', 'lichLuyenToiDa', c.nv.canhGioi), n = namLL(c); return x === undefined ? '' : `Lịch luyện: ${so(x, 1)}/${so(m, 0)}${n ? `, đủ cho chừng ${nam(n)} bế quan` : ''}.`; },
   dongDiHoa(c) { const f = c.nv.fire; return f?.id ? `Ngươi đang có ${ten(f.id)}${f.refined ? ', đã luyện hóa' : ', chưa luyện hóa'}.` : 'Ngươi chưa có dị hỏa.'; },
   dongBanMenh(c) { const n = c.nv.natal; return n?.item ? `Bản mệnh của ngươi: ${ten(n.item)}.` : 'Ngươi chưa có bản mệnh pháp bảo.'; },
   dongChiSo(c) { const s = c.nv.chiSo ?? {}; return 'Chỉ số gốc của ngươi: ' + Object.entries(s).filter(([k]) => k !== 'tam_ma').map(([k, v]) => `${tenCS(k)} ${so(v, 0)}`).join(', ') + '.'; },

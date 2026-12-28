@@ -30,9 +30,12 @@ function gopBac(ds, c = taoC()) {
   for (const e of ds) { const i = e.loai === 'item' ? r.findIndex(k => k.loai === 'item' && k.ten === e.ten) : -1; if (i < 0) r.push(e); else if (hon(e, r[i])) r[i] = e; } return r;
 }
 const UU = ['item', 'enemy', 'npc', 'cg', 'the_chat', 'bi_canh', 'toc', 'phai', 'bo', 'noi', 'tn'];
+// Bốn mục từ điển của game ghi sai hoặc đã cũ: Mèo trả câu đã kiểm
+const TN_DUNG = { 'binh canh': 'Ải chặn khi thanh tu vi đã đầy. Phải mài thêm tu vi, uống đan phá ải hoặc giải đạo chướng cho ải vỡ rồi mới lên tầng kế. Chú giải trong game ghi bình cảnh làm yếu đan đột phá là câu cũ, nay chỉ Nghịch Thiên và Tuyệt Mệnh mới bị giảm.', 'ngung tre': 'Lịch luyện cạn thì tu vi vào chậm: bế quan còn một nửa, tu vi từ sự kiện và đan uống ngay còn ba phần mười. Ra ngoài đánh vài trận là hết.', 'can cot': 'Cho máu và lượng hồi máu. Không làm tu nhanh hơn, dù chú giải trong game ghi vậy.' };
+const thoDung = t => { const i = im(() => L('kernel/realms').CANH_GIOI.findIndex(r => chuan(r.ten) === chuan(t)), -1); return i >= 0 ? L('kernel/realms').CANH_GIOI[i].thoNguyen : 0; };
 function theThucThe(e, c) {                                      // thẻ tra cứu cho một thứ
   if (e.loai === 'item' && c?.nv) { const m = thu('Hỏi một món', () => timMon(c, e.x.id)); if (m) return { ...m, kieu: 'item', can: thu('Cần cho việc gì', () => canViec(c, e.x), []) }; }
-  const x = e.x, d = [], tu = coMod(MOD_VG) && String(x.id ?? '').includes(MOD_VG) ? ' · do mod Vạn Giới thêm' : ''; let phu = LOAI_TEN[e.loai] + tu, chu = x.mo_ta ?? x.nghia ?? x.tinh ?? '';
+  const x = e.x, d = [], tu = coMod(MOD_VG) && String(x.id ?? '').includes(MOD_VG) ? ' · do mod Vạn Giới thêm' : ''; let phu = LOAI_TEN[e.loai] + tu, chu = e.loai === 'tn' && TN_DUNG[chuan(e.ten)] || (x.mo_ta ?? x.nghia ?? x.tinh ?? ''); if (e.loai === 'tn' && thoDung(e.ten) > 0) chu = String(chu).replace(/Thọ chừng [^.]*\./, `Thọ ${so(thoDung(e.ten), 0)} năm.`);
   if (e.loai === 'item') {
     phu = [(L('kernel/labels')?.TEN_LOAI_ITEM?.[x.loai] ?? x.loai), tenPham(x.pham_cap), x.canh_gioi !== undefined ? tenCG(x.canh_gioi) : ''].filter(Boolean).join(' · ') + tu;
     for (const [k, t] of Object.entries(TIEU)) { if (['pham', 'gia', 're', 'uy'].includes(k)) continue; if (k === 'linh_luc' && !['cong_phap', 'phap_khi'].includes(x.loai)) continue; const v = im(() => t.tinh(x, Math.max(x.canh_gioi ?? 0, 2), 0), 0); if (v > 0) d.push([t.ten, t.viet(v, x)]); }

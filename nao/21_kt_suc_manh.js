@@ -36,7 +36,7 @@ KT.push(
 
 { id: 'thuong_the', nhom: 'Chiến đấu', ten: 'Cách chữa thương, khi nào thì chết',
   tu: 'Bị thương, chữa thương, khi nào chết; máu tụt; hồi máu kiểu gì; còn ít máu; máu không đầy; bơm máu; bị thương chữa sao; chữa thương; thương thế; trọng thương có chết không; thương nặng; hồi xuân đan; dưỡng thương; bị thương không lành; khi nào chết; thua trận có chết không; sắp chết; chữa lành vết thương; nút chữa; hồi máu ngoài trận; đang thương mà đánh tiếp; bị đánh trọng thương; chết thì sao; mất máu',
-  kl: 'Bấm Chữa (H) trước khi đi tiếp. Đang thương nặng trở lên mà thua thêm một trận là chết.',
+  kl: 'Mở khung Tình trạng (H) rồi bấm nút Chữa, xong hãy đi tiếp. Đang thương nặng trở lên mà thua thêm một trận là chết.',
   tt: c => c.dongThuong(),
   b: ['Uống Hồi Xuân Đan (giá gốc 20): chữa một bậc. Luôn mang vài viên; cảnh giới cao thì dùng đan có phẩm (bậc quý) cao hơn.',
     'Vào Y quán, hoặc nghỉ cho tự lành: nhẹ 6 tháng, nặng một năm rưỡi, trọng thương ba năm rưỡi.',

@@ -21,7 +21,7 @@ sua('chép cài đặt cũ', 'const VA_ID=TOI.id;', `const VA_ID=TOI.id;
 try{const A='mod:ho_tro_tan_thu_hd:',B='mod:'+VA_ID+':';if(localStorage.getItem(B+'cfg')==null&&localStorage.getItem(A+'cfg')!=null)for(const k of Object.keys(localStorage))if(k.startsWith(A)&&!/^(capnhat|khoa|may|dem|ngay|bam|gui|tatXa|loi|boqua)/.test(k.slice(A.length)))localStorage.setItem(B+k.slice(A.length),localStorage.getItem(k));
 // bản "đang chờ mở lại" chỉ đúng khi chính mèo này đã cài nó; dòng chép nhầm từ Trợ Lý Mèo thì bỏ
 const c=JSON.parse(localStorage.getItem(B+'cfg')||'null');if(c&&c.cnCho&&(JSON.parse(localStorage.getItem(B+'capnhat')||'null')||{}).toi!==c.cnCho.ver){delete c.cnCho;localStorage.setItem(B+'cfg',JSON.stringify(c));}}catch(e){}`);
-sua('tên trong mọi câu chữ', 'function HTT_CORE(INFO){', `for(let i=0;i<_L.length;i++)if(typeof _L[i]==='string')_L[i]=_L[i].replace(/Trợ Lý Mèo( 5\\.0)?|Cat Assistant( 5\\.0)?/g,'Mèo Bổ Túc').replace(/Chỉ đếm số máy đang chơi[^.]*\\./,'Bản này không đếm, không gửi gì đi.');
+sua('tên trong mọi câu chữ', 'function HTT_CORE(INFO){', `for(let i=0;i<_L.length;i++)if(typeof _L[i]==='string')_L[i]=_L[i].replace(/Trợ Lý Mèo( 5\\.0)?|Cat Assistant( 5\\.0)?/g,'Mèo Bổ Túc').replace(/Chỉ đếm số máy đang chơi[^.]*\\./,'Bản này không đếm, không gửi gì đi.').replace('Chưa tính bình cảnh, biến cố và đan dược','Đã tính cả phần mài ải. Chưa tính biến cố và đan dược');
 ${NAO()}
 function HTT_CORE(INFO){`);
 sua('dòng tên trên đầu bảng', "'v'+VER);v.className='htt-so-ban'", "'v'+VER+' · by Xa Vu');v.className='htt-so-ban'");
@@ -58,6 +58,16 @@ sua('tab Cẩm nang', "{k:'sl',ten:_L[544]", "{k:'mbcam',ten:'Cẩm nang',ic:'x_
 sua('giữ lì vào ảnh món để xem chỉ số', 'hoverMo(w,()=>showTip(w,itemTipNode(id)));\n', 'hoverMo(w,()=>showTip(w,itemTipNode(id)));mbGiu(w,()=>showTip(w,itemTipNode(id)));\n');
 sua('ảnh món ở từng dòng trả lời', 'const dongChu=(d)=>{const m1=', 'const dongChu=(d)=>mbAnhDong(dongChu0(d),d);const dongChu0=(d)=>{const m1=');
 sua('ảnh món ở tên thẻ', "if(t.tieu!==cau)h.append(el('div','hb-tieu',t.tieu));", "{const an=mbAnhTen(t);if(an)h.append(an);else if(t.tieu!==cau)h.append(el('div','hb-tieu',t.tieu));}");
+// --- Chữa chỗ nền tính hoặc hiểu sai (đã kiểm trên game 0.3.5o) ---
+sua('tính cả phần mài ải vào số năm', 'het+=R().tuViCan(cg(),i);return{moi,', 'het+=R().tuViCan(cg(),i);if(cg()>0)het+=safe(()=>MB.aiCon(n),0)||0;return{moi,');
+sua('năm lịch luyện ở thẻ thời gian', "ll:thu(()=>K('progress/lich_luyen').namLichLuyenCon(n))", 'll:thu(()=>MB.namLL())');
+sua('năm lịch luyện ở tab Tổng quan', "safe(()=>fn('progress/lich_luyen','namLichLuyenCon')(nv),null)", 'safe(()=>MB.namLL(),null)');
+sua('tuyệt mệnh không phải lời khen', 'gioi (qua|lam)|tuyet)/.test(q)', 'gioi (qua|lam)|tuyet( (voi|qua|lam))?$)/.test(q)');
+sua('từ điển ghi sai thì trả câu đã kiểm', 'canhTen(Math.min(5,cg[1]))),v.nghia,v.giai_thich', "canhTen(Math.min(5,cg[1]))),o.loai==='tn'?safe(()=>MB.nghia(v),v.nghia):v.nghia,v.giai_thich");
+sua('thọ ghi hai số khác nhau', 'find((x)=>bo(x.ten)===bo(g.ten)).nghia)', "find((x)=>bo(x.ten)===bo(g.ten)).nghia.replace(/ ?Thọ chừng [^.]*\\./,''))");
+sua('thứ tự mua điểm luân hồi', "['mo_khoa.hanh_trang','mo_khoa.thien_tu','mo_khoa.tho','mo_khoa.linh_can','mo_khoa.tuc_tue'].includes(m.id)).map(", "MB_MUA.includes(m.id)).sort((a,b)=>MB_MUA.indexOf(a.id)-MB_MUA.indexOf(b.id)).map(");
+sua('danh sách nên mua', 'const nghiaCG=(ctx,cg)=>', "const MB_MUA=['hanh_trang','tho','tuc_tue','linh_can','thien_tu'].map((x)=>'mo_khoa.'+x);\nconst nghiaCG=(ctx,cg)=>");
+sua('rời tông không phải vào tông', '|\\btuyen do\\b|\\b(roi|bo) tong( mon)?\\b/', '|\\btuyen do\\b/');
 sua('bọc bộ trả lời', 'const botDong=()=>{', D('noi', 'bot.js').replace(/^\/\/.*\n/gm, '') + 'const botDong=()=>{');
 sua('dùng bộ đã bọc', 'BOT.k=veHoiBot(p,taoHoiBot({', 'BOT.k=veHoiBot(p,mbGhep(taoHoiBot({');
 sua('đóng ngoặc bộ bọc', 'diem:()=>TT.state().meta.diemLuanHoi}}),{canh:botCanh', 'diem:()=>TT.state().meta.diemLuanHoi}})),{canh:botCanh');
