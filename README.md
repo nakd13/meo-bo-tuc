@@ -1,26 +1,38 @@
-# Mèo Bổ Túc
+# Mèo Bổ Túc 3
 
-Mod trợ lý cho game web **Vạn Kiếp Tu Tiên**. Một con mèo lo hết: hỏi đáp cách chơi, tìm đồ, gợi ý việc nên làm, dạy nghề, soi túi, thử xếp kinh mạch, canh đồ ở tiệm, sao lưu. Không quảng cáo, không đổi luật chơi, không khóa Tỉ thí.
+Mod trợ lý cho game web **Vạn Kiếp Tu Tiên**.
 
-## Cài
+**Bản gốc: Trợ Lý Mèo của Mèo Lão Tổ. Upgrade by Xa Vu.** Tiền ủng hộ trong tab Ủng hộ vào thẳng Mèo Lão Tổ.
 
-1. Tải `meo_bo_tuc.zip` ở mục Releases (hoặc tự nén hai tệp `ban/main.js` và `ban/mod.yaml` thành một tệp zip).
-2. Trong game: Cấu hình → Mods → Cài mod → chọn tệp zip.
-3. Bấm nút mèo ở góc màn hình hoặc phím **Y**.
+## Khác bản gốc chỗ nào
 
-## Tự cập nhật
+- Tab **Hỏi Bot Mèo** biết thêm: câu kiểu "món X nhất", câu hỏi nối ("nó mua ở đâu"), và những câu bản gốc không trả lời được.
+- Thêm tab **Bản thân › Học nghề** và **Thêm › Cẩm nang**.
+- Không đếm lượt, không gửi gì đi, không nhận công tắc từ xa. Chỉ tải bản mới từ kho này, có chữ ký của chủ kho.
+- Mọi thứ khác giữ nguyên. Không chạy cùng lúc với Trợ Lý Mèo: đang bật Trợ Lý Mèo thì con này nhường.
 
-Mèo tự xem thư mục `ban/` của kho này vài giờ một lần. Có bản mới thì tải về, lần mở game sau là dùng.
+## Thư mục
 
-- Mèo **chỉ tải về**. Không gửi tên, bản lưu hay bất cứ thứ gì của người chơi đi đâu.
-- Mỗi bản đều có chữ ký; mod chỉ nhận bản ký đúng khóa và đúng mã kiểm của từng tệp.
-- Bản mới mà không khởi động được thì mèo tự quay về bản đang chạy tốt.
-- Tắt được ở tab **Khác** → "Tự tải bản mới".
+| Chỗ | Là gì |
+|---|---|
+| `nen/` | Trợ Lý Mèo nguyên văn. Đừng sửa tay. |
+| `nao/` | Bộ hỏi đáp, cẩm nang, học nghề. Thêm bài viết ở các tệp `2x_kt_*.js`. |
+| `noi/` | Hai tab mới và chỗ nối bộ hỏi đáp vào tab Hỏi Bot. |
+| `dung.mjs` | Ghép ba phần trên thành mod. Mọi chỗ sửa vào `nen/` nằm ở đây. |
+| `ban3/` | Bản phát hành đã ký. Mèo trong game đọc ở đây. |
 
-## Mã nguồn
+## Ra bản mới
 
-- `src/*.js` ghép theo thứ tự tên thành một tệp bằng `node dung.mjs`.
-- `phat_hanh.mjs` ghép, ký và ghi bản phát hành vào `ban/`. Khóa ký nằm ngoài kho này.
-- `thu/` là các bộ câu hỏi dùng để chấm phần hỏi đáp.
+Sửa xong thì gõ một lệnh:
 
-Mod do người chơi làm, không phải sản phẩm của nhà làm game.
+```
+node ra_ban.mjs "Điều mới thứ nhất" "Điều mới thứ hai"
+```
+
+Lệnh tự tăng số bản, ghép, ký, commit và đẩy lên git. Mèo trong game tự tải về, mở lại game là dùng. Thêm `--thu` để làm hết trừ bước đẩy.
+
+Cần thư mục khóa `.meo-bo-tuc` trong thư mục người dùng. Khóa không bao giờ được nằm trong kho này.
+
+## Khi Mèo Lão Tổ ra bản mới
+
+Chép `main.js`, `mod.yaml`, `ky.json` của bản đó đè vào `nen/`, sửa `game_version` trong `mod.yaml` ngoài cùng cho khớp, rồi chạy `node dung.mjs`. Chỗ nào không còn khớp thì lệnh dừng và nói rõ tên chỗ đó trong `dung.mjs`.

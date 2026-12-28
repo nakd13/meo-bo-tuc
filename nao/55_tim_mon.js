@@ -1,6 +1,7 @@
 // ===== Hỏi một món: trả lời bằng câu đầy đủ, tính từ dữ liệu và thế giới của kiếp đang chơi =====
 const boNoi = (t, noi) => { const s = String(t ?? '').replace(/\.?\s*Gần nhất:.*$/, '.'); return noi && s.includes(noi) ? s.replaceAll(noi, 'một nơi trong kiếp này') : s; };   // bỏ tên nơi chính xác khỏi câu của game
-const heLo = () => kho.doc('he_lo', true) !== false;             // "Hé lộ nơi chính xác"
+let HE_LO = () => true;
+const heLo = () => im(HE_LO, true) !== false;                    // theo công tắc Hé lộ trên đầu bảng
 const gon = x => typeof x === 'string' ? x : x && typeof x === 'object' ? x.id : undefined;
 const khongId = s => String(s ?? '').split(/, | hoặc /).filter(x => x && !/\w_\w|\{|\w\.\w/.test(x)).slice(0, 3).join(', ').replace(/≥ ([^,;]+)/g, 'từ $1 trở lên').replace(/≤ ([^,;]+)/g, 'từ $1 trở xuống').replace(/= (?=\p{L})/gu, 'đúng ');
 const chuTen = s => String(s ?? '').replace(/\{[^}]*\}/g, '…').replace(/\s+/g, ' ').trim();

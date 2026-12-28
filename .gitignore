@@ -1,9 +1,5 @@
-# bản ghép tạm: bản phát hành nằm trong ban/
-/main.js
 /goi/
-# kịch bản thử chạy trong máy người làm mod, có đường dẫn riêng
-/thu/trong_game/
+node_modules/
 # khóa ký KHÔNG BAO GIỜ nằm trong kho này
 khoa-rieng*.json
 *.pem
-node_modules/

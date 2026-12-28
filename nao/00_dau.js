@@ -1,8 +1,9 @@
 /* Mèo Bổ Túc: bộ hỏi đáp và lớp học nghề chạy trong máy. Không đổi luật chơi; chỉ trừ linh thạch khi người chơi tự mua hay trả vé hỏi mèo.
    Tệp này được ghép từ thư mục src bằng dung.mjs, đừng sửa thẳng main.js. */
-(() => {
+let MB = null, MB_LOI = null;   // não hỏng thì chỉ phần thêm tắt, phần nền vẫn chạy và vẫn tự cập nhật được
+try { MB = (() => {
 'use strict';
-const ID = 'meo_bo_tuc', PB = '2.0.0', KHO = 'mod:' + ID + ':';
+const ID = 'meo_bo_tuc', PB = VER_GOC, KHO = 'mod:' + ID + ':mb:';   // số bản lấy từ mod.yaml; ngăn lưu riêng để không đụng ngăn của phần nền
 const KT = [];                 // kho kiến thức
 const TINH_TRANG = [];         // từng phần của mod: đang chạy hay đã tự tắt
 // Chỗ cắm cho các phần thêm. Mỗi phần nằm một tệp, hỏng thì chỉ phần đó tắt.

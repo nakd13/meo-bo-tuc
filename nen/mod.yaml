@@ -1,0 +1,14 @@
+id: ho_tro_tan_thu_hd
+name: Trợ Lý Mèo · Cat Assistant
+version: 5.6.6
+api_version: 1
+game_version: "0.3.5m"
+author: Mèo Lão Tổ · Group Vạn Kiếp Tu Tiên
+homepage: https://github.com/anhluanqn1992-star/vktt-mod
+description: |
+  Trợ Lý Mèo (tên cũ: Hỗ Trợ Tân Thủ) · cho game 0.3.5m – quà miễn phí của Mèo Lão Tổ gửi các đạo hữu. Chỉ hỗ trợ: không sửa chỉ số, không thêm bớt đồ, không khóa Tỉ thí, không thu thông tin cá nhân, chỉ đếm số máy đang chơi, mục hay mở, mục bị lỗi và lượt bấm link.
+  Mod luôn tự cập nhật: tự tải bản mới lúc rảnh, mở lại game là dùng (chỉ nhận bản có chữ ký chủ mod, lỗi thì tự về bản cũ). Cài đè tệp, không cần gỡ.
+  Không hiện gì đè lên game: việc quan trọng hiện dấu ! trên nút mèo, chạm là tới đúng chỗ. Phím F trên máy tính.
+  Thấy mod có ích, đạo hữu có thể mời Mèo một chén trà ở Thêm › Ủng Hộ 🍵. Không bắt buộc, đạo hữu tu vui là Mèo vui rồi.
+  English: Cat Assistant, a free helper mod. It only reads and suggests: no stat or item changes, no Sparring lock, no personal info collected, only counts of active devices, opened tabs, tab errors and link taps. It always updates itself (signed versions only). It follows the language of the game; to change it: tap the cat button (or press F), then More › Settings › Language.
+script: main.js

@@ -1,7 +1,12 @@
 id: meo_bo_tuc
 name: Mèo Bổ Túc
-version: 2.0.0
+version: 3.0.0
 api_version: 1
-author: Claude
-description: Một con mèo lo hết. Hỏi đáp tu luyện ngay trong máy, tìm "món X nhất", việc nên làm lúc này, dạy từng nghề, soi túi đồ và bán đồ thừa, thử xếp kinh mạch, canh đồ ở tiệm, tự sao lưu, tự cập nhật bản mới (tắt được, không gửi gì đi). Hiểu cả mod Vạn Giới Cảnh. Bấm nút mèo hoặc phím Y. Món hiếm không tiệm nào bán thì cần vé bằng linh thạch, tắt được ở tab Khác. Không quảng cáo, không đổi luật chơi, không khóa Tỉ thí.
+game_version: "0.3.5m"
+author: Mèo Lão Tổ (bản gốc) · upgrade by Xa Vu
+description: |
+  Mèo Bổ Túc 3, dựng trên Trợ Lý Mèo của Mèo Lão Tổ, upgrade by Xa Vu.
+  Giữ nguyên bảng và mọi chức năng của Trợ Lý Mèo, thêm bộ hỏi đáp lớn hơn, tab Học nghề và Cẩm nang. Bấm nút mèo hoặc phím F.
+  Chỉ hỗ trợ: không sửa chỉ số, không thêm bớt đồ, không khóa Tỉ thí. Không gửi gì đi. Tự tải bản mới có chữ ký của chủ mod.
+  Đang dùng Trợ Lý Mèo thì tắt nó đi, hai mod không chạy cùng lúc.
 script: main.js
