@@ -1,9 +1,7 @@
 {
- "ver": "3.0.2",
+ "ver": "3.0.3",
  "moi": [
-  "Bỏ thanh Ủng hộ modder ở đầu bảng",
-  "Hiện ảnh món trong Hỏi Bot Mèo và Học nghề; rê chuột, chạm hoặc giữ lì để xem chỉ số",
-  "Hiểu câu 'hỏa gì hợp với tôi', trả lời theo đúng nhân vật",
-  "Bỏ nhãn 'Đã cài 5.6.6' hiện sai"
+  "Hỏi 'tăng khí vận kiểu gì' (cả 6 chỉ số): bot chỉ món, nơi gặp và còn mấy lần ở cảnh giới này",
+  "Hỏi 'nâng cấp linh thú': bot xem đúng con đang nuôi, kể thiếu gì, lấy ở đâu, tỉ lệ bao nhiêu"
  ]
 }

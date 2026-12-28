@@ -48,10 +48,11 @@ const goiLua = cau => { const s = sach(cau), m = /^(?:(?:tôi|ta|mình|em|toi|mi
 const goiHop = cau => { const m = /^(.+?) (?:nào|gì|nao|gi)(?: (?:thì|là|thi|la))? (?:hợp|hop)(?: (?:nhất|nhat))?(?: (?:với|voi))? (?:tôi|toi|ta|mình|minh|em|tớ|tui)(?: (?:nhất|nhat|vậy|thế|nhỉ|ạ|bây giờ|lúc này))?$/.exec(sach(cau)), x = m?.[1]; if (!x || /^(?:món|cái|con|đồ|mon|cai|do|tông|tông môn|tong|tong mon|môn phái|nghề|nghe)$/.test(x)) return cau; return /linh thú|linh thu|trứng|^thú/.test(x) ? 'nên nuôi linh thú nào' : `nên dùng ${x.replace(/^(?:chiêu thức|chiêu|chieu)$/, 'đấu pháp').replace(/^kiếm$/, 'phi kiếm')} nào`; };
 // Hỏi não: trả null khi không chắc, để phần nền trả lời. nho: nhớ câu này cho câu nối "nó mua ở đâu"
 function hoiNao(cau, { nho = true } = {}) {
-  const k = thu('Hỏi não', () => traLoi(goiHop(goiLua(cau)), undefined, { nho }), null); if (!k?.khoi?.length) return null;
+  const rieng = thu('Hỏi riêng', () => hoiRieng(cau), null); if (rieng && nho) { moHoi(); const m = rieng.monNho ?? rieng.nhom[0]?.mon[0]?.id; if (m) { NGU.mon = m; NGU.dich = null; } }
+  const k = rieng ? { khoi: [rieng], goiY: [] } : thu('Hỏi não', () => traLoi(goiHop(goiLua(cau)), undefined, { nho }), null); if (!k?.khoi?.length) return null;
   const d = k.khoi[0], the = k.khoi.map(doiThe).filter(x => x.dong.length); if (!the.length) return null;
   const co = new Set(the.flatMap(t => t.goi.map(g => g.hoi))); the[the.length - 1].goi.push(...k.goiY.filter(x => !co.has(x.ten)).map(maBai));
-  return { the, loai: d.loai, diem: d.diem ?? 1, ngo: !!d.ngo, gan: !!(d.gan || d.gan1?.length) };
+  return { the, loai: d.loai, uuTien: !!d.uuTien, diem: d.diem ?? 1, ngo: !!d.ngo, gan: !!(d.gan || d.gan1?.length) };
 }
 function hoiMaNao(ma) {
   const c = taoC(); if (ma.mon) { const i = TT.content.items.get(ma.mon), k = i && thu('Hỏi một món', () => monBlock(c, i)); if (!k) return null; moHoi(); NGU.mon = ma.mon; return { the: [doiThe(k)] }; }

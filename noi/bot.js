@@ -9,7 +9,7 @@ const NOI= /(^|\s)(nó|no|món này|mon nay|cái này|cai nay|cái đó|cai do|c
 const HOP= /(hợp|hop)\s+((với|voi)\s+)?(tôi|toi|ta|mình|minh|em|tớ|to)(\s|$|[?.!,])|(nên|nen)\s+(dùng|dung|chọn|chon|đeo|deo|lấy|lay|mua|lắp|lap)\s.*(nào|nao|gì|gi)(\s|$|[?.!,])/i;
 const hoi=(cau)=>{
 const n=safe(()=>MB.hoi(cau),null);
-if(n&&(n.loai==='xep_hang'||n.loai==='tu_van'&&!n.ngo&&!n.gan&&HOP.test(cau)||truoc==='mb'&&NOI.test(cau)&&!n.ngo))return noi(n);
+if(n&&(n.uuTien||n.loai==='xep_hang'||n.loai==='tu_van'&&!n.ngo&&!n.gan&&HOP.test(cau)||truoc==='mb'&&NOI.test(cau)&&!n.ngo))return noi(n);
 let r=null;try{r=bot.hoi(cau);}catch(e){note(e);}
 const yeu=!r||!r.the||!r.the.length||r.loai==='gan'||r.loai==='bi';
 if(r&&r.loai==='giau')return r;
