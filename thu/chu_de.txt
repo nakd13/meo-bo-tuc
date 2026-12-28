@@ -1,0 +1,107 @@
+nhap_mon | Mới chơi thì nên làm gì đầu tiên
+giao_dien | Cách xem màu viền bản đồ và dùng phím tắt
+canh_gioi | Có những cảnh giới nào, thọ và tu vi từng bậc
+tu_vi | Cách tăng tu vi nhanh hơn
+tu_vi_day | Vì sao tu vi đầy mà không lên cảnh giới
+dao_chuong | Đạo chướng (tên đỏ cạnh thanh tu vi) là gì, cách phá
+dot_pha | Cách chuẩn bị và tăng tỉ lệ đột phá
+pham_dot_pha | Cách đột phá ra phẩm cao (Thượng, Hoàn Mỹ)
+dot_pha_hong | Đột phá thất bại thì mất gì
+trung_ket | Cách sửa khi đột phá ra phẩm thấp
+ngo_dao | Vì sao lên Hóa Thần báo "Chưa ngộ đạo"
+tam_ma | Tâm ma là gì, cách giảm tâm ma
+tran_tam_ma | Cách thắng trận tâm ma khi lên Nguyên Anh, Hóa Thần
+ta_tu | Tà tu là gì, cách theo hoặc bỏ tà đạo
+ma_khi | Cách mang đồ tà mà không bị lộ
+y_canh | Ý cảnh là gì, cách nuôi ý cảnh
+nhanh_y | Cách chọn nhánh ý cảnh khi lên Nguyên Anh
+linh_can | Linh căn là gì, loại nào tốt
+the_chat | Thể chất là gì, loại nào hợp lối chơi nào
+tho_nguyen | Cách tăng thọ khi sắp hết tuổi
+linh_khi | Linh khí là gì, cách chọn chỗ tu luyện
+be_quan | Cách bế quan cho hiệu quả
+lich_luyen | Lịch luyện là gì, cách hồi khi cạn
+di_hoa | Dị hỏa là gì, cách dùng và giải hỏa độc
+ban_menh | Bản mệnh pháp bảo là gì, cách nuôi
+chi_so | Các chỉ số nhân vật dùng để làm gì
+kinh_mach | Cách xếp công pháp, pháp khí vào kinh mạch
+o_tac | Cách mở ô kinh mạch bị tắc, bị tổn
+chon_do | Cách chọn công pháp, pháp khí hợp với mình
+thuong_the | Cách chữa thương, khi nào thì chết
+linh_luc | Vì sao hết linh lực giữa trận
+chien_dau | Vì sao đánh không đau, cách đánh mạnh hơn
+khac_he | Ngũ hành là gì, hệ nào khắc hệ nào
+hieu_ung | Các hiệu ứng trong trận là gì, cách chống khống chế
+danh_boss | Cách đánh boss và trùm
+bo_chay | Cách bỏ chạy khỏi trận đánh
+binh_khi | Kiếm, đao, trọng binh, ám khí khác nhau thế nào
+phai_tu | Các lối tu Nho, Huyết, Phù, Trận, Hợp hoan khác nhau thế nào
+linh_thach | Cách kiếm linh thạch (tiền trong game)
+ban_do | Cách bán đồ được giá
+tim_do | Cách tìm mua một món đang cần
+quy_thi | Quỷ thị (chợ đen) là gì, cách đổi đồ ở đó
+vao_tong | Cách vào tông môn
+len_bac_tong | Cách thăng bậc trong tông môn
+mon_quy | Cách rời tông môn, phạm luật tông thì bị gì
+lap_tong | Cách tự lập tông môn hoặc gia tộc
+bi_canh | Bí cảnh là gì, cách vào và ra an toàn
+trieu_khu | Triều Khư (bí cảnh dưới đáy biển) là gì, cách vào
+vo_nhai_uyen | Vô Nhai Uyên (vực leo từng tầng) là gì, cách vào
+ngu_linh | Cách bắt và nuôi linh thú, khôi lỗi, trùng
+ap_trung | Cách ấp trứng và cho linh thú tiến hóa
+luan_hoi | Chết thì mất gì, cách dùng điểm luân hồi
+do_kho | Các độ khó khác nhau thế nào
+nhan_mach | Cách kết bạn, bái sư, nhận đồ đệ
+dao_lu | Đạo lữ (vợ chồng) là gì, cách kết đạo lữ
+con_cai | Cách sinh con và nuôi con tu luyện
+thu_oan | Cách gỡ thù oán và lệnh truy nã
+dong_phu | Động phủ (nhà riêng) là gì, cách lập
+di_chuyen | Cách đi đường nhanh hơn và qua biển
+su_kien | Sự kiện và cơ duyên là gì, cách tìm
+the_cuc | Thế cục (việc lớn trong thiên hạ) là gì, cách xem
+ti_thi | Cách tỉ thí với người chơi khác
+luu_game | Cách lưu game, sao lưu và cài mod
+ve_hoi_meo | Vé hỏi mèo là gì, cách mua
+chon_nghe | Nên học nghề nào trước
+vao_nghe | Cách bắt đầu học một nghề
+luyen_dan | Cách học nghề Luyện đan
+che_phu | Cách học nghề Chế phù
+luyen_bao | Cách học nghề Luyện bảo
+tran_phap | Cách học nghề Trận pháp
+khao_hach | Cách thi lên bậc nghề (khảo hạch)
+tam_dac | Tâm đắc nghề là gì, cách nhận
+luyen_hong | Vì sao luyện hay hỏng, cách giảm tỉ lệ hỏng
+hang_do | Hạng Hạ, Trung, Thượng của món đồ là gì
+bi_phuong | Cách kiếm bí phương (công thức luyện chế)
+lo_but | Cách chọn lò, đỉnh, bút cho nghề
+nguyen_lieu | Cách kiếm nguyên liệu để luyện chế
+nang_cap | Cách nâng cấp pháp khí và túi trữ vật
+nghe_phu | Câu cá, đàn sáo, ủ rượu, làm thuê được gì
+vg_tong | Mod Vạn Giới Cảnh có gì, nên dùng gì trước
+vg_canh_gioi | Sau Hóa Thần còn những cảnh giới nào
+vg_kinh_mach | Cách dùng nhiều bảng kinh mạch
+vg_he_thong | Bảng Hệ Thống là gì, cách kiếm điểm
+vg_tu_linh | Tụ Linh Các là gì, cách nhận sách tăng linh lực
+vg_yeu_dan | Cách kiếm yêu đan và đan phá cảnh của mod
+vg_bi_canh | Phi Thăng Đài là gì, cách vào các giới
+vg_npc | Mod có thêm nhân vật và thế lực nào
+vg_nhan | Nhẫn Hư Không Giới là gì, cách nhận
+di_bao | Dị bảo (món Nghịch Thiên) là gì, kiếm ở đâu
+hang_dich | Lâu la, tinh anh, boss, trùm khác nhau thế nào
+san_yeu | Cách săn yêu thú, chọn con vừa sức
+uy_ap | Uy áp là gì, chênh cảnh giới thì thiệt bao nhiêu
+phap_luc | Pháp lực là gì, vì sao cộng nhiều mà ít mạnh thêm
+bo_mon | Bộ món là gì, cách gom đủ bộ
+danh_theo_he | Cách đánh của từng hệ linh căn
+doi_pham | Nhập thế sống đời phàm là gì, được lợi gì
+kiem_tra | Cách game tính thành bại khi chọn trong sự kiện
+treo_thuong | Bảng treo thưởng là gì, cách nhận việc
+dac_san | Cách buôn đặc sản kiếm lời
+danh_hieu | Danh vọng và danh hiệu là gì, cách kiếm
+thien_menh | Thiên mệnh và xuất thân là gì, có nên mua không
+thanh_tuu | Thành tựu và Bảo lục là gì, được lợi gì
+tong_an | Vì sao có tông môn không hiện trên bản đồ
+noi_nghiep | Cách giữ đồ đệ và chọn người nối nghiệp
+gia_toc | Sinh trong gia tộc thì được gì, cách nhờ nhà giúp
+loai_de | Sáu loại ngự linh khác nhau thế nào, nên nuôi loại nào
+moi_035 | Bản 0.3.5 có gì mới so với bản trước

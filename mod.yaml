@@ -1,0 +1,7 @@
+id: meo_bo_tuc
+name: Mèo Bổ Túc
+version: 2.0.0
+api_version: 1
+author: Claude
+description: Một con mèo lo hết. Hỏi đáp tu luyện ngay trong máy, tìm "món X nhất", việc nên làm lúc này, dạy từng nghề, soi túi đồ và bán đồ thừa, thử xếp kinh mạch, canh đồ ở tiệm, tự sao lưu, tự cập nhật bản mới (tắt được, không gửi gì đi). Hiểu cả mod Vạn Giới Cảnh. Bấm nút mèo hoặc phím Y. Món hiếm không tiệm nào bán thì cần vé bằng linh thạch, tắt được ở tab Khác. Không quảng cáo, không đổi luật chơi, không khóa Tỉ thí.
+script: main.js

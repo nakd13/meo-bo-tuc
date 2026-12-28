@@ -1,0 +1,188 @@
+mới vào game thì làm gì trước	nhap_mon
+moi choi khong biet lam gi	nhap_mon
+người mới nên bắt đầu từ đâu	nhap_mon
+viền màu tím trên bản đồ là gì	giao_dien
+phím tắt mở túi đồ	giao_dien
+bật tự động đánh ở đâu	giao_dien
+có mấy cảnh giới	canh_gioi
+truc co song duoc bao nhieu nam	canh_gioi
+sau nguyên anh là gì	canh_gioi
+tu luyện chậm quá	tu_vi
+lam sao tang tu vi nhanh	tu_vi
+cach len tu vi nhanh nhat	tu_vi
+tu vi day ma khong len	tu_vi_day
+đầy tu vi rồi mà ko lên tầng	tu_vi_day
+bình cảnh là gì	tu_vi_day
+kẹt bình cảnh làm sao phá	tu_vi_day
+pha ai bang gi	tu_vi_day
+chữ đỏ cạnh thanh tu vi là gì	dao_chuong
+sát chướng phá thế nào	dao_chuong
+dao chuong tham	dao_chuong
+làm sao tăng tỉ lệ đột phá	dot_pha
+chuan bi gi de len truc co	dot_pha
+ti le dot pha thap qua	dot_pha
+lên kết đan cần gì	dot_pha
+đột phá toàn hạ phẩm	pham_dot_pha
+100% mà vẫn ra hạ phẩm	pham_dot_pha
+lam sao ra hoan my	pham_dot_pha
+đột phá thất bại thì sao	dot_pha_hong
+load lại save đột phá vẫn tạch	dot_pha_hong
+tau hoa nhap ma	dot_pha_hong|tam_ma
+lỡ ra phẩm thấp sửa được không	trung_ket
+trung ket la gi	trung_ket
+uẩn đan lộ dùng làm gì	trung_ket
+hóa thần báo chưa ngộ đạo	ngo_dao
+ngo dao bao lau	ngo_dao
+tâm ma cao	tam_ma
+lam sao giam tam ma	tam_ma
+lên chùa mà tâm ma không giảm	tam_ma
+đánh tâm ma lúc lên nguyên anh	tran_tam_ma
+thua tran tam ma	tran_tam_ma
+làm tà tu thế nào	ta_tu
+ma niem la gi	ta_tu
+tu ma có bị trừ đột phá không	ta_tu
+vào thành bị phát hiện đồ tà	ma_khi
+lộ ma khí	ma_khi
+ý cảnh là gì	y_canh
+y canh tang the nao	y_canh
+muốn kiếm ý mà ra sát ý	y_canh
+chọn nhánh ý nào	nhanh_y
+di anh la gi	nhanh_y
+gắn công pháp mà không có tác dụng	kinh_mach
+xep kinh mach sao cho manh	kinh_mach
+huyệt trên lưới để làm gì	kinh_mach
+món bị xám không chạy	kinh_mach
+ô có dấu x	o_tac
+thông mạch đan dùng sao	o_tac
+linh căn nào tốt nhất	linh_can
+tap linh can co choi duoc ko	linh_can
+thể chất nào mạnh	the_chat
+sap het tho	tho_nguyen
+tăng tuổi thọ bằng cách nào	tho_nguyen
+ngồi ở đâu tu nhanh	linh_khi
+linh khi loang	linh_khi
+bế quan bao nhiêu năm thì tốt	be_quan
+đan tu luyện dùng thế nào	be_quan
+bế quan chỉ được nửa tốc độ	lich_luyen
+lich luyen het	lich_luyen
+ngưng trệ	lich_luyen
+nhặt được dị hỏa thì làm gì	di_hoa
+hoa doc tru dot pha	di_hoa
+thôn phệ lửa	di_hoa
+bản mệnh pháp bảo luyện sao	ban_menh
+khac van ban menh	ban_menh
+ngộ tính để làm gì	chi_so
+tang can cot	chi_so
+khí vận có tác dụng gì	chi_so
+bị thương chữa sao	thuong_the
+trong thuong co chet khong	thuong_the
+hết linh lực	linh_luc
+het mana khi danh	linh_luc
+đánh vài lượt là cạn linh lực	linh_luc
+danh yeu qua	chien_dau
+sao đánh không đau	chien_dau
+hệ nào khắc hệ nào	khac_he
+hoa khac gi	khac_he
+hộ thể là gì	hieu_ung
+bi khong che hoai	hieu_ung
+đóng băng địch thế nào	hieu_ung
+đánh mãi không qua con boss	danh_boss
+trum canh di bao	danh_boss
+chạy trốn khỏi trận	bo_chay
+sao ko bỏ chạy được	bo_chay
+kiếm với đao cái nào hơn	binh_khi
+am khi choi sao	binh_khi
+nho tu chơi thế nào	phai_tu
+huyet tu	phai_tu
+nên mặc đồ phẩm gì	chon_do
+do hoang pham con dung duoc khong	chon_do
+không kiếm được linh thạch	linh_thach
+het tien	linh_thach
+kiem linh thach o dau	linh_thach
+bán đồ ở đâu được giá	ban_do
+tiệm không thu đồ nữa	ban_do
+mua trúc cơ đan ở đâu	tim_do|dot_pha
+khong thay mon can mua	tim_do
+đặt hàng ở tiệm	tim_do
+đấu giá hội	tim_do
+cho den doi do	quy_thi
+xin vào tông môn	vao_tong
+linh căn kém có vào tông được không	vao_tong
+ở tông lâu mà không thăng bậc	len_bac_tong
+cong tich kiem sao	len_bac_tong
+cống hiến dùng làm gì	len_bac_tong
+phạm môn quy	mon_quy
+muon roi tong mon	mon_quy
+lập tông môn riêng	lap_tong
+bí cảnh nào hợp cảnh giới mình	bi_canh
+vao bi canh mang gi	bi_canh
+hết ngày trong bí cảnh	bi_canh
+triều khư khi nào mở	trieu_khu
+vô nhai uyên	vo_nhai_uyen
+bắt thú làm đệ	ngu_linh
+nuoi linh thu the nao	ngu_linh
+ngự lực là gì	ngu_linh
+ấp trứng	ap_trung
+nang huyet mach thu	ap_trung
+điểm luân hồi mua gì	luan_hoi
+chet roi co mat het khong	luan_hoi
+nghịch thiên khác gì trung đạo	do_kho
+tăng hảo cảm npc	nhan_mach
+tang qua gi cho su phu	nhan_mach
+cưới vợ	dao_lu
+song tu co loi gi	dao_lu
+sinh con	con_cai
+con minh khong len canh gioi	con_cai
+bị truy nã	thu_oan
+ke thu toi bao thu	thu_oan
+lập động phủ ở đâu	dong_phu
+trong linh duoc	dong_phu
+đi đường lâu quá	di_chuyen
+truyen tong tran	di_chuyen
+qua biển bằng gì	di_chuyen
+gặp cơ duyên ở đâu	su_kien
+đại chiến chính ma	the_cuc
+tỉ thí với bạn	ti_thi
+sao tỉ thí bị khóa	ti_thi
+sao lưu save	luu_game
+nghề nào nên học trước	chon_nghe
+nen luyen dan hay che phu	chon_nghe
+nghề nào kiếm tiền nhất	chon_nghe
+học nghề ở đâu	vao_nghe
+luyen che o dau	vao_nghe
+muốn thành luyện đan sư	luyen_dan
+cong thuc dan dau tien	luyen_dan
+vẽ phù thế nào	che_phu
+hoc che phu	che_phu
+rèn kiếm	luyen_bao
+nghe luyen bao lam gi truoc	luyen_bao
+trận bàn dùng sao	tran_phap
+hoc tran phap	tran_phap
+thi lên đan sư ở đâu	khao_hach
+kinh nghiem nghe khong tang	khao_hach
+khảo hạch rớt	khao_hach
+tâm đắc là gì	tam_dac
+lo dot pha mat tam dac	tam_dac
+luyện đan toàn hỏng	luyen_hong
+nen dung van hoa hay vu hoa	luyen_hong
+mũi tên đỏ trên món đồ	hang_do
+hang thuong la gi	hang_do
+kiếm đan phương ở đâu	bi_phuong
+bi phuong cao cap	bi_phuong
+mua lò luyện đan	lo_but
+thieu nguyen lieu	nguyen_lieu
+hai thuoc o dau	nguyen_lieu
+nâng cấp túi trữ vật	nang_cap
+phan giai phap khi	nang_cap
+câu cá để làm gì	nghe_phu
+lam thue duoc bao nhieu	nghe_phu|linh_thach
+sau hóa thần còn cảnh giới gì	vg_canh_gioi
+mod van gioi co gi	vg_tong
+đổi bảng kinh mạch	vg_kinh_mach
+he thong diem danh	vg_he_thong
+rút thưởng hệ thống	vg_he_thong
+tụ linh quyết lấy ở đâu	vg_tu_linh
+yeu dan luyen hu	vg_yeu_dan
+phi thăng đài ở đâu	vg_bi_canh
+cổ trần sa là ai	vg_npc
+nhan hu khong gioi	vg_nhan
