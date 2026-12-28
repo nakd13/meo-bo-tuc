@@ -45,7 +45,7 @@ KT.push(...[
   b: ['Nhận quyển đúng tầm cảnh giới, lắp vào kinh mạch chạm đan điền hoặc chạm một công pháp đang chạy (đang có tác dụng).',
     'Thiếu linh lực giữa trận: lắp quyển hồi linh lực trước.',
     'Chiêu đắt quá: thêm quyển giảm phí chiêu.',
-    'Vạn Mạch Thông Thiên Đan mở mọi ô đang tắc. Để dành sau khi vừa lên đại cảnh giới.'],
+    'Vạn Mạch Thông Thiên Đan: nhận không mất gì. Uống ngay một viên là mọi ô ở mọi bảng đều thông, cả bảng mở sau này.'],
   vi: 'Sách chỉ có tác dụng khi nối được về đan điền, y như mọi công pháp khác.',
   lien: ['linh_luc', 'vg_kinh_mach', 'o_tac'] },
 { id: 'vg_yeu_dan', ten: 'Cách kiếm yêu đan và đan phá cảnh của mod',

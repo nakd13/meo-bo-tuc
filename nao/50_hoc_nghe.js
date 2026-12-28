@@ -8,7 +8,7 @@ const LOI_HAY_GAP = {
 const NHO_NOI = {};
 function noiThi(n) { // nơi khảo hạch, đọc từ dữ liệu sự kiện đang chạy
   return NHO_NOI[n] ??= im(() => {
-    const t = new Set(); for (const e of TT.content.encounters.values()) { if (!JSON.stringify(e.choices ?? []).includes(`"khao_hach_duoc":"${n}"`)) continue; const tong = e.kind === 'tong_mon' || e.tags?.noi?.some?.(x => /tong|mon_phai/.test(x)); if (tong) t.add('tông môn có nghề này'); else if (e.dia_diem) t.add(e.ten); } return [...t].slice(0, 5); }, []);
+    const t = new Set(); for (const e of TT.content.encounters.values()) { const ma = JSON.stringify(e.choices ?? []); if (!ma.includes(`"khao_hach_duoc":"${n}"`) && !ma.includes(`"khao_hach_duoc":{"nghe":"${n}"`)) continue; const tong = e.kind === 'tong_mon' || e.tags?.noi?.some?.(x => /tong|mon_phai/.test(x)); if (tong) t.add('tông môn có nghề này'); else if (e.dia_diem) t.add(e.ten); } return [...t].slice(0, 5); }, []);
 }
 const phamCua = d => im(() => TT.content.items.get(d.ra).pham_cap, 1) ?? 1;
 const giaCua = id => im(() => TT.content.items.get(id).gia, 0) ?? 0;

@@ -31,7 +31,7 @@ function traKho(c) {
   const nay = tocNay(c), xe = xeCo().filter(i => (i.canh_gioi ?? 0) <= cg && i.di_lai > nay).pop(); if (xe) b.push(`Đi đường đỡ tốn năm: ${xe.ten} đi ×${so(xe.di_lai)} (ngươi đang ×${so(nay)}), ${layO(xe, c)}.`);
   const qt = monCo('quy_tuc_phu'); if (qt && cg >= (qt.canh_gioi ?? 0)) b.push(`Mang sẵn vài tờ ${qt.ten} để về thành ngay: ${layO(qt, c)}.`);
   b.push('Thiếu tiền, thiếu tu vi: đi sự kiện ở trấn và thành trước, bế quan sau. Hỏi "quanh đây có gì" để biết chỗ nào còn kịp.');
-  if (dk !== 'Tuyệt Mệnh') b.push(`Kiếp này hết đường thì ${cg < 2 ? 'ráng lên Trúc Cơ để được nhiều điểm luân hồi rồi hãy' : 'cứ'} sang kiếp mới. Ở Vong Xuyên, thẻ Khắc vào chân linh, mua Linh căn, Thọ, Thiên tư nấc rẻ trước, rồi dồn vào Túc tuệ để tu nhanh hơn.`);
+  if (dk !== 'Tuyệt Mệnh') b.push(`Kiếp này hết đường thì ${cg < 2 ? 'đừng bấm bỏ kiếp khi chưa Trúc Cơ, cứ ngồi tới hết thọ rồi' : 'cứ'} sang kiếp mới. Ở Vong Xuyên, thẻ Khắc vào chân linh, mua lần lượt Hành trang, Thọ, Túc tuệ, Linh căn, mỗi thứ một nấc.`);
   if (dk && dk !== 'Thuận Thiên') b.push(`Kiếp này đang ở độ khó ${dk}. Kiếp sau chọn Thuận Thiên sẽ dễ hơn, đổi lại ít điểm luân hồi hơn.`);
   return tuVan('Thấy khó quá thì làm gì', viec.length ? 'Làm mấy việc này trước, xếp theo kiếp ngươi đang chơi:' : 'Kiếp này không có việc gì gấp. Mấy cách sau làm game dễ hơn:', { viec: viec.map(x => ({ ten: mienDau(x.viec), ghi: x.vi })), b, lien: ['tu_vi_day', 'chien_dau', 'luan_hoi', 'linh_thach'] });
 }
@@ -59,8 +59,8 @@ function traPhuTele(c) {
     ghi: ['Mỗi lần đốt phù vẫn tốn thêm linh thạch theo đường xa và tu vi.', 'Đang bị truy đuổi hoặc trọng thương thì không dùng được.'], lien: ['che_phu', 'di_chuyen'] });
 }
 // Trận đánh có thưởng ở trấn, thành. Người chơi hay gọi tắt "đấu chứng", "biên ải", "lôi đài"
-const DAU = { chung: [['vt_kd_chung_uoc', 'thắng thì được linh thạch và thêm chút tu vi']], ai: [['bc_tl_cg_bien_ai_cau_vien', 'đánh hai con yêu thú, thắng thì được linh thạch và danh vọng, không có tu vi']],
-  dai: [['loi_dai_treo_thuong', 'đặt cược, thắng liền ba người thì lấy cả hũ tiền, không chết người'], ['dau_truong_ngam', 'đặt cược đánh yêu thú, qua một con ăn gấp đôi, qua cả ba ăn gấp tám'], ['loi_dai_danh_thay', 'đặt cọc rồi đánh thay thương hội, thắng trận nào lấy tiền trận đó']] };
+const DAU = { chung: [['vt_kd_chung_uoc', 'thắng thì được linh thạch và thêm chút tu vi']], ai: [['bc_tl_cg_bien_ai_cau_vien', 'đánh hai con yêu thú, thắng thì được linh thạch và danh vọng, không có tu vi'], ['vt_kd_tran_bien', 'lên tường một mùa thì được nhiều linh thạch, chút tu vi và danh vọng; mỗi nơi 3 năm một lần']],
+  dai: [['loi_dai_treo_thuong', 'đặt cược, thắng liền ba người thì lấy cả hũ tiền, không chết người'], ['dau_truong_ngam', 'đặt cược đánh yêu thú, qua một con ăn gấp đôi, qua cả ba ăn gấp tám, nhưng đánh thật: đang trọng thương mà thua là chết'], ['loi_dai_danh_thay', 'đặt cọc rồi đánh thay thương hội; phải bấm Rút lui mới cầm tiền, thua trận hai là mất cả công trận đầu lẫn cọc']] };
 function traDau(c, k) {
   const thuTu = k === 'dai' ? ['dai', 'chung', 'ai'] : k === 'ai' ? ['ai', 'chung', 'dai'] : ['chung', 'ai', 'dai'], cg = c.nv.canhGioi, quanh = thu('Quanh đây', () => dsQuanh(c), []) ?? [];
   const NOI = { tran: 'trấn', thanh: 'thành', kinh_do: 'kinh đô', thanh_tri: 'thành trấn' }, dong = [];

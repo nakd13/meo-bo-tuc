@@ -38,10 +38,11 @@ KT.push(
   tu: 'Bị thương, chữa thương, khi nào chết; máu tụt; hồi máu kiểu gì; còn ít máu; máu không đầy; bơm máu; bị thương chữa sao; chữa thương; thương thế; trọng thương có chết không; thương nặng; hồi xuân đan; dưỡng thương; bị thương không lành; khi nào chết; thua trận có chết không; sắp chết; chữa lành vết thương; nút chữa; hồi máu ngoài trận; đang thương mà đánh tiếp; bị đánh trọng thương; chết thì sao; mất máu',
   kl: 'Mở khung Tình trạng (H) rồi bấm nút Chữa, xong hãy đi tiếp. Đang thương nặng trở lên mà thua thêm một trận là chết.',
   tt: c => c.dongThuong(),
-  b: ['Uống Hồi Xuân Đan (giá gốc 20): chữa một bậc. Luôn mang vài viên; cảnh giới cao thì dùng đan có phẩm (bậc quý) cao hơn.',
-    'Vào Y quán, hoặc nghỉ cho tự lành: nhẹ 6 tháng, nặng một năm rưỡi, trọng thương ba năm rưỡi.',
+  b: ['Uống Hồi Xuân Đan (giá gốc 20): chữa một bậc. Luôn mang vài viên; cảnh giới cao thì dùng đan có phẩm (bậc quý) cao hơn. Ở Tuyệt Mệnh, từ Luyện Khí viên này đã hết tác dụng: tìm chỗ nghỉ chân thay cho đan.',
+    'Hết đan thì ra nơi hoang gần nhất (rừng, đồng, núi), bấm "Tìm chỗ nghỉ chân". Không tốn tiền, một năm là khỏi thương nặng; trọng thương thì bấm hai lần.',
+    'Trong thành thì vào Y quán (trấn thì ít nơi có). Để tự lành: nhẹ 6 tháng, nặng một năm rưỡi, trọng thương ba năm rưỡi.',
     'Đừng đánh kẻ hơn mình từ hai đại cảnh giới: thua là chết dù đang lành.'],
-  vi: 'Mỗi bậc thương làm mất 20% khí huyết lúc vào trận, tu chậm 15%, đột phá trừ 10%. Thắng mà khí huyết từng tụt dưới 60% cũng bị thương nhẹ.',
+  vi: 'Mỗi bậc thương làm mất 20% khí huyết lúc vào trận, tu chậm 15%, đột phá trừ 10%. Thắng mà khí huyết từng tụt dưới 60% cũng thêm một bậc thương, dưới 30% thì thêm hai bậc.',
   lien: ['bo_chay', 'dot_pha_hong', 'luyen_dan'] },
 
 { id: 'linh_luc', nhom: 'Chiến đấu', ten: 'Vì sao hết linh lực giữa trận',
@@ -63,7 +64,7 @@ KT.push(
     'Đánh chiêu khắc hệ địch. Gắn Phá giáp trước, đánh mạnh sau.',
     'Nuôi bản mệnh, luyện hóa một ngọn dị hỏa cùng hệ, đeo một con linh thú.',
     'Trước trận đọc bảng Dự kiến. Ghi khó thắng thì bấm Bỏ chạy lúc chưa giao chiến.'],
-  vi: 'Trong trận không có chí mạng hay né ngẫu nhiên; cùng chiêu cùng địch thì cùng con số. Nhật ký trận ghi kèm phép tính, đọc là biết hệ số nào kéo xuống. Từ Nguyên Anh, uy áp phạt nặng bên thấp cảnh giới.',
+  vi: 'Trong trận không có chí mạng; chỉ địch có nét Hư ảnh mới né ngẫu nhiên. Cùng chiêu cùng địch thì cùng con số. Nhật ký trận ghi kèm phép tính, đọc là biết hệ số nào kéo xuống. Từ Nguyên Anh, uy áp phạt nặng bên thấp cảnh giới.',
   lien: ['kinh_mach', 'chon_do', 'khac_he', 'danh_boss', 'linh_luc'] },
 
 { id: 'khac_he', nhom: 'Chiến đấu', ten: 'Ngũ hành là gì, hệ nào khắc hệ nào',

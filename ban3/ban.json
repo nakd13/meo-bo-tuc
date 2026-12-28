@@ -1,10 +1,9 @@
 {
- "ver": "3.0.6",
+ "ver": "3.0.7",
  "moi": [
-  "Tính đủ thọ và số năm tu nay kể cả phần mài ải bình cảnh, trước đây báo thiếu nhiều năm",
-  "Sửa hơn 50 câu chỉ dẫn sai hoặc cũ: đột phá, tâm ma, bán đồ, vào tông, luân hồi, độ khó, học nghề, đồ đệ",
-  "Phàm Nhân đủ tu vi thì mèo nhắc đột phá, tà tu không còn bị khuyên hạ ma niệm khi chưa vượt trần",
-  "Gặp đạo chướng thì mèo chỉ câu nào phá được",
-  "Món Tiên phẩm chỉ có ở Vạn Bảo được ghi đúng giá và đúng độ hiếm"
+  "Sửa khoảng 60 câu chưa đúng trong Sổ tay, soát lại bằng cách chạy thử game: tăng thọ, đột phá hỏng, trận tâm ma, chữa thương, môn quy, hạn về núi, bí cảnh, đi đường",
+  "Bài Đạo chướng có bảng 24 sự kiện, ghi sẵn câu phải bấm để phá",
+  "Bảng đặc sản từng nước hiện lại, thêm sự kiện Tọa trấn biên ải",
+  "Bài lưu game chỉ đúng nút khi báo thiếu mod"
  ]
 }
