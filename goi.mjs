@@ -10,6 +10,13 @@ export async function ky(chu) {   // ký bằng khóa riêng ngoài kho, rồi t
   if (!await w.subtle.verify(KY, await w.subtle.importKey('jwk', cn.khoa, EC, false, ['verify']), k, tin)) throw Error('Khóa riêng không khớp khóa công khai trong cap_nhat.json');
   return k.toString('base64');
 }
+// Chép zip mới ra cai-vao-game, dồn bản cũ của cùng mod vào cai-vao-game/ban-cu, để ngoài lúc nào cũng chỉ còn bản mới nhất
+export const CAI = process.env.CAI ?? path.resolve(G, '..', '..', 'cai-vao-game');
+export function raCai(id, v, b) {
+  const cu = path.join(CAI, 'ban-cu'), ten = `${id}-${v}.zip`; fs.mkdirSync(cu, { recursive: true });
+  for (const f of fs.readdirSync(CAI)) if (f !== ten && f.startsWith(id + '-') && /-\d+\.\d+\.\d+[^/]*\.zip$/.test(f)) fs.renameSync(path.join(CAI, f), path.join(cu, f));
+  fs.writeFileSync(path.join(CAI, ten), b);
+}
 // Zip không nén (mod đọc ky.json thẳng từ đuôi tệp nên ky.json không được nén)
 export function zip(ds) {
   const T = Array.from({ length: 256 }, (_, n) => { for (let i = 0; i < 8; i++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }), crc = b => { let c = ~0; for (const x of b) c = T[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; };

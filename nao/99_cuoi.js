@@ -66,7 +66,7 @@ function ngheCua(n) {
   if (x) { x.ke = x.ke.map(xung); x.loi = x.loi.map(xung); if (Array.isArray(x.chan)) x.chan = x.chan.map(xung); }
   return { id, ds: D.map(k => ({ id: k, ten: tenNghe(k), co: !!c.nv?.nghe?.[k] })), nv: !!c.nv, x, kl: chu(x?.bai?.kl), vi: chu(x?.bai?.vi), buoc: (x?.bai?.b ?? []).map(y => xung(dien(y, c))), cacBuoc: CAC_BUOC, so, pt, tenPham, tenCS };
 }
-const xuat = { PB, KT, TT: () => TT, TINH_TRANG, LOI_DOC, timChuDe, hieuXepHang, xepHang, traLoiXepHang, traLoi, taoC, bayGio, hocNghe, timMon, cachLay, noiRa, lapLo, giaVe, giaChiu, hanChiu, trangVe, soVe, duVe, soiViec, moHoi, cacTen, yDinh, goiYGo, LICH, NGU, danhThu, thayMon, datThu, deLay, phanTui, canViec, doiThe, hoiNao, hoiMaNao };
+const xuat = { nguoiHoi, PB, KT, TT: () => TT, TINH_TRANG, LOI_DOC, timChuDe, hieuXepHang, xepHang, traLoiXepHang, traLoi, taoC, bayGio, hocNghe, timMon, cachLay, noiRa, lapLo, giaVe, giaChiu, hanChiu, trangVe, soVe, duVe, soiViec, moHoi, cacTen, yDinh, goiYGo, LICH, NGU, danhThu, thayMon, datThu, deLay, phanTui, canViec, doiThe, hoiNao, hoiMaNao };
 return {
   // Chỉ nhận tt, mod; không đăng ký bảng, phím, nút, vé hay tự cập nhật nào: những thứ đó phần nền lo.
   noi(tt, mod, heLoTu) { TT = tt; MOD = mod; if (heLoTu) HE_LO = heLoTu; if (im(() => localStorage.getItem('mod:' + ID + ':thu') === '1', false)) window.__mbt = xuat; },

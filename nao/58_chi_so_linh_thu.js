@@ -78,5 +78,5 @@ function traNangThu(c, a) {
 }
 // Trả câu đã hiểu riêng, hoặc null để đi đường cũ
 function hoiRieng(cau) {
-  const c = taoC(); if (!c.nv) return null; const k = csTrong(cau); if (k) return traTangCS(c, k); const a = thuTrong(cau, c); return a ? traNangThu(c, a) : null;
+  const c = taoC(); if (!c.nv) return null; const n = nguoiHoi(cau, c); if (n) return { ...n, uuTien: true }; const k = csTrong(cau); if (k) return traTangCS(c, k); const a = thuTrong(cau, c); return a ? traNangThu(c, a) : null;
 }
