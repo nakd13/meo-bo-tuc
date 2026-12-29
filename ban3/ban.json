@@ -1,7 +1,6 @@
 {
- "ver": "3.1.4",
+ "ver": "3.1.5",
  "moi": [
-  "Hỏi \"đầy tu vi mà không lên\" kèm tên cảnh giới: mèo chỉ đúng chuyện bình cảnh, không còn trả lời nhầm sang điều kiện lên cảnh giới lớn",
-  "Hỏi \"bị thương dùng đan gì\": mèo ra bài chữa thương"
+  "Hỏi \"tăng túi đồ\", \"túi đầy\", \"mở rộng túi\": mèo đọc túi đang đeo, nói đang dùng bao nhiêu ô, nâng được thêm mấy ô, túi to hơn mua ở đâu; có mod Vạn Giới thì chỉ chỗ nhận nhẫn 500 ô"
  ]
 }
