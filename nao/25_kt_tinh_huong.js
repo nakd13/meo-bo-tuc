@@ -22,7 +22,7 @@ KT.push(
   lien: ['kinh_mach', 'bam_nham', 'thuong_the'] },
 
 { id: 'tan_tu', nhom: 'Tông môn', ten: 'Chơi tán tu, không vào tông có được không',
-  tu: 'Chơi tán tu; không vào tông có được không; tán tu hay vào tông; tán tu lên Trúc Cơ; tán tu kiếm tiền; tán tu tu luyện ở đâu; có bắt buộc vào tông không; tự tu một mình',
+  tu: 'Chơi tán tu; không vào tông có được không; tán tu hay vào tông; tán tu lên Trúc Cơ; tán tu kiếm tiền; tán tu tu luyện ở đâu; tự tu một mình',
   kl: 'Được, nhưng Trúc Cơ chậm hơn chừng 20 tới 30 năm. Kiếp đầu thì nên vào tông tới khi Trúc Cơ.',
   b: ['Khai động phủ sớm, ngay ở Luyện Khí: không tốn linh thạch, mất nửa năm. Đột phá ở động phủ nhà được cộng thêm.',
     'Trồng linh dược trong động phủ lấy tiền đều. Lịch luyện cạn thì săn đầu đàn Phàm.',

@@ -1,5 +1,5 @@
 // ===== Hai câu phải nhìn đúng lúc này mới đáp được: đang bị thương thì chữa cách nào, đang mở sự kiện thì bấm câu nào =====
-const HOI_CHUA = /\b(chua|het|lanh|khoi|giam) (vet |bi )?thuong\b|\bbi (trong )?thuong\b.*\b(sao|gi|nao|dau)\b|\bthuong (the )?.*\b(chua|lanh|het)\b.*\b(sao|gi|nao|dau|gio)\b/;
+const HOI_CHUA = /\b(chua|het|lanh|khoi|giam) (vet |bi )?thuong\b|\b(bi|trong) (trong )?thuong\b.*\b(sao|gi|nao|dau)\b|\bthuong (the )?.*\b(chua|lanh|het)\b.*\b(sao|gi|nao|dau|gio)\b/;
 function traChuaThuong(c, cau) {
   const s = chuan(cau); if (!c?.ctx || !HOI_CHUA.test(s) || /\b(chet|dich|quai|no|nghi ngoi|bao lau|tran|linh thu|khoi loi|dao thuong)\b/.test(s)) return null; const nv = c.nv, th = nv.thuongThe ?? 0; if (!th) return null;   // đang lành thì để bài chung trả lời
   const ten1 = im(() => L('kernel/labels').TEN_THUONG_THE[th]) ?? `bậc ${th}`, P = L('character/heal_item'), I = TT.content.items, W = L('world/noi'), cg = nv.canhGioi;
