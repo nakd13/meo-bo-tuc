@@ -56,6 +56,9 @@ sua('nối não', 'const m=HTT_CORE({goc:VER_GOC', "try{if(MB_LOI)throw MB_LOI;M
 sua('hai tab mới', 'const VIEWS={', 'const VIEWS={\n' + D('noi', 'tab_moi.js').replace(/^\/\/.*\n/gm, ''));
 sua('nút tìm đồ hợp lưới ở tab Kinh mạch', "if(!K.tinhKinhMach||!K.validPlacements){a.append(card(_L[553],_L[3043],'vang'));return;}", "if(!K.tinhKinhMach||!K.validPlacements){a.append(card(_L[553],_L[3043],'vang'));return;}\nif(NN==='vi')a.append(btn('Tìm đồ hợp nhất cho lưới này ›',()=>botHoi('đồ nào hợp nhất với kinh mạch'),'nut-phu'),btn('Tìm cả bộ tu luyện nhanh nhất ›',()=>botHoi('tìm cả bộ công pháp cho tu luyện'),'nut-phu'));");
 sua('hình khối phóng to', 'const VIEWS={', D('noi', 'hinh_to.js').replace(/^\/\/.*\n/gm, '') + 'const VIEWS={');
+sua('ô Tìm hiểu loại, hệ, phẩm, cảnh giới', 'function timMon(ctx,q,loc,max,f){', D('noi', 'tim_loc.js').replace(/^\/\/.*\n/gm, '') + 'function timMon(ctx,q,loc,max,f){');
+sua('ô Tìm: tính điểm theo loại, hệ', "if(!k&&q&&q.length>=4&&nMoTa(it).includes(q))k=0.5;if(!k)continue;", "if(!k&&q&&q.length>=4&&nMoTa(it).includes(q))k=0.5;if(k<3&&q){const m=mbKhop(ctx,it,q);if(m>k){k=m;cdu=safe(()=>khopCdu(it,mbTach(ctx,q).con),null);}}if(!k)continue;");
+sua('ô Tìm: đếm theo loại, hệ', "if(!k&&q.length>=4&&nMoTa(it).includes(q))k=1;if(!k)continue;", "if(!k&&q.length>=4&&nMoTa(it).includes(q))k=1;if(!k)k=mbKhop(ctx,it,q);if(!k)continue;");
 sua('tab Học nghề', "{k:'pb',ten:_L[528]", "{k:'mbnghe',ten:'Học nghề',ic:'x_leaf',v:'mbnghe',whole:true,show:()=>NN==='vi'},\n{k:'pb',ten:_L[528]");
 sua('tab Cẩm nang', "{k:'sl',ten:_L[544]", "{k:'mbcam',ten:'Cẩm nang',ic:'x_list',v:'mbcam',whole:true,show:()=>NN==='vi'},\n{k:'sl',ten:_L[544]");
 sua('giữ lì vào ảnh món để xem chỉ số', 'hoverMo(w,()=>showTip(w,itemTipNode(id)));\n', 'hoverMo(w,()=>showTip(w,itemTipNode(id)));mbGiu(w,()=>showTip(w,itemTipNode(id)));\n');
