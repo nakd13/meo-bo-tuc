@@ -69,7 +69,7 @@ function conThu(c) {
   for (let i = 0; i < ds.length && ra.length < 10 && performance.now() < het; i += b) { const r = danhThu(c, ds[i].id, 1); if (r?.n) ra.push({ id: ds[i].id, v: r.thang ? 1 - r.mat : -.3 }); }
   const d = ra.sort((x, y) => Math.abs(x.v - .15) - Math.abs(y.v - .15)), an = d.filter(x => x.v > 0).slice(0, 2), thua = d.filter(x => x.v <= 0).slice(0, 2); return [...an, ...thua, ...d.filter(x => !an.includes(x) && !thua.includes(x))].slice(0, 4).map(x => x.id);
 }
-function tranThu(c, nv, doi) { const m = doi.map(id => danhThu(c, id, 2, nv)).filter(r => r?.n); return { m, thang: m.reduce((a, r) => a + r.thang, 0), n: m.reduce((a, r) => a + r.n, 0) }; }
+function tranThu(c, nv, doi, moi = 2) { const m = doi.map(id => danhThu(c, id, moi, nv)).filter(r => r?.n); return { m, thang: m.reduce((a, r) => a + r.thang, 0), n: m.reduce((a, r) => a + r.n, 0) }; }
 const honTran = (r, g) => r.m.length !== g.m.length || !g.m.length ? 0 : r.m.reduce((a, x, j) => { const y = g.m[j]; return a + (x.thang - y.thang) / x.n + (y.mat - x.mat) + (x.thang + y.thang ? 0 : .5 * Math.max(-.5, Math.min(.5, x.gay / Math.max(1, y.gay) - 1))); }, 0) / g.m.length;
 const noiTran = r => r.tran?.n ? `đánh thử ${r.tran.n} trận thắng ${r.tran.thang}, bộ đang lắp thắng ${r.goc.thang}` : '';
 const NHO_THAY = { k: '', v: null };

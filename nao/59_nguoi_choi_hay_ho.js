@@ -76,7 +76,7 @@ function traDau(c, k) {
 // Chỉ nhận khi cả câu chỉ có chừng này chữ, để "luyện đan khó quá", "đổi độ khó" vẫn đi đường cũ
 const CHU_KHO = new Set('game tro choi nay kiep kho khan qua lam lam sao phai the nao gi toi minh ta em tui to vay nhi a thi bay gio cho nen hoai met nan khong duoc cach co cuu giup voi di roi that su wa vai u ma sao cu thay cam rat ad meo oi day het biet bit ko k hk nua de hon bot tho troi muon vcl vl vai vay dien qua the nhe luon ghe that su'.split(' '));
 function nguoiHoi(cau, c) {
-  const moi1 = thu('Chỗ này có nguy hiểm không', () => traNguy(c, cau), null) ?? thu('Tông vào được lúc này', () => traTongGan(c, cau), null) ?? thu('Chữa thương lúc này', () => traChuaThuong(c, cau), null) ?? thu('Chọn câu nào', () => traCauChon(c, cau), null) ?? thu('Tăng túi đồ', () => traTuiDo(c, cau), null) ?? thu('Giải hỏa độc', () => traHoaDoc(c, cau), null); if (moi1) return moi1;
+  const moi1 = thu('Chỗ này có nguy hiểm không', () => traNguy(c, cau), null) ?? thu('Tông vào được lúc này', () => traTongGan(c, cau), null) ?? thu('Chữa thương lúc này', () => traChuaThuong(c, cau), null) ?? thu('Chọn câu nào', () => traCauChon(c, cau), null) ?? thu('Tăng túi đồ', () => traTuiDo(c, cau), null) ?? thu('Giải hỏa độc', () => traHoaDoc(c, cau), null) ?? thu('Đồ hợp với kinh mạch', () => traDoHop(c, cau), null); if (moi1) return moi1;
   const gan = thu('Nơi gần nhất', () => traNoiGan(c, cau), null); if (gan) return gan;
   const ket = thu('Vì sao kẹt', () => hoiKet(cau) && traKet(c, cau), null); if (ket) return ket;
   const s = chuan(cau), w = s.split(' '), dau = String(cau).normalize('NFC').toLowerCase(), coDau = /[à-ỹđ]/i.test(dau), hoiMua = /\b(mua|ban|kiem|lay|doi|o dau|cho nao)\b/.test(s);

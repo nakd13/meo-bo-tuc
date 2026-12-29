@@ -32,7 +32,7 @@ function doiThe(k) {
     the.mon = [k.item];
   } else if (k.loai === 'tu_van') {
     them(DAM(k.kl), k.viec.map(x => DONG((x.xong === true ? '✓ ' : x.xong === false ? '✗ ' : '• ') + x.ten + (x.ghi ? '. ' + hoaDau(x.ghi) : ''))));
-    for (const n of k.nhom) them(DAM(n.ten), n.mon.map(m => ({ t: '• ' + m.ten + (m.ghi ? ': ' + sachChu(m.ghi) : ''), ...(m.id ? { mon: m.id, ten: m.ten } : m.noi ? { noi: m.noi } : {}) })));
+    for (const n of k.nhom) them(DAM(n.ten), n.mon.map(m => ({ t: '• ' + m.ten + (m.ghi ? ': ' + sachChu(m.ghi) : ''), ...(m.id ? { mon: m.id, ten: m.ten } : m.noi ? { noi: m.noi } : {}), ...(m.luoi ? { luoi: m.luoi } : {}) })));
     them(bangDong(k.bang), soThuTu(k.b), k.ghi.map(DONG)); the.goi.push(...k.hoi.map(q => ({ hoi: q })), ...k.lien.map(maBai));
   } else if (k.loai === 'the') {
     the.phu ||= sachChu(k.phu); them(DONG(k.chu), k.dong.map(([a, b]) => DONG(`${a}: ${b}`))); if (k.item) the.mon = [k.item];
