@@ -1,9 +1,8 @@
 {
- "ver": "3.1.1",
+ "ver": "3.1.2",
  "moi": [
-  "Hỏi chỗ này, hay tới nơi nào đó có nguy hiểm không: Mèo xem đúng viền bản đồ và thương thế của đạo hữu rồi trả lời",
-  "Hỏi tông nào gần vào được: Mèo chỉ tông gần nhất, miễn phí hay thiếu bao nhiêu linh thạch",
-  "Bài mới: Cống hiến kiếm sao tiêu vào đâu; Đường đi từ lúc sinh ra tới Trúc Cơ; Những nút dễ bấm nhầm",
-  "Sửa: không còn bảo tới cổng đại tông xin vào, vì đại tông không nhận ở cổng"
+  "Hỏi \"bấm câu nào đây\" khi đang mở sự kiện: mèo xem từng câu, nói được mất và câu nào dễ mất mạng (cần bật Hé lộ)",
+  "Hỏi \"chữa thương kiểu gì\": mèo chỉ đan trong túi dùng được ngay, chỗ nghỉ và Y quán gần nhất",
+  "Hỏi đánh nổi không khi đang bị thương nặng: mèo nhắc chữa lành trước"
  ]
 }

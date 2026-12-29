@@ -23,7 +23,7 @@ try{const A='mod:ho_tro_tan_thu_hd:',B='mod:'+VA_ID+':';if(localStorage.getItem(
 // bản "đang chờ mở lại" chỉ đúng khi chính mèo này đã cài nó; dòng chép nhầm từ Trợ Lý Mèo thì bỏ
 const c=JSON.parse(localStorage.getItem(B+'cfg')||'null');if(c&&c.cnCho&&(JSON.parse(localStorage.getItem(B+'capnhat')||'null')||{}).toi!==c.cnCho.ver){delete c.cnCho;localStorage.setItem(B+'cfg',JSON.stringify(c));}}catch(e){}`);
 sua('tên trong mọi câu chữ', 'function HTT_CORE(INFO){', `for(let i=0;i<_L.length;i++)if(typeof _L[i]==='string')_L[i]=_L[i].replace(/Trợ Lý Mèo( 5\\.0)?|Cat Assistant( 5\\.0)?/g,'Mèo Bổ Túc').replace(/Chỉ đếm số máy đang chơi[^.]*\\./,'Bản này không đếm, không gửi gì đi.').replace('Chưa tính bình cảnh, biến cố và đan dược','Đã tính cả phần mài ải. Chưa tính biến cố và đan dược');
-${NAO()}
+${trungTen(NAO())}
 function HTT_CORE(INFO){`);
 sua('dòng tên trên đầu bảng', "'v'+VER);v.className='htt-so-ban'", "'v'+VER+' · by Xa Vu');v.className='htt-so-ban'");
 sua('ghi công ở tab Ủng hộ', "a.append(el('div',S.txt+';text-align:center',_L[2121]));", `a.append(card(NN==='en'?'Credits':'Nguồn gốc bản này',NN==='en'?'Built on Cat Assistant ${nenPB} by Mèo Lão Tổ. Upgrade by Xa Vu. Tips on this page go to Mèo Lão Tổ.':'Bản gốc: Trợ Lý Mèo ${nenPB} của Mèo Lão Tổ. Upgrade by Xa Vu. Tiền ủng hộ ở trang này vào thẳng Mèo Lão Tổ.','lam'));
@@ -75,6 +75,8 @@ sua('dùng bộ đã bọc', 'BOT.k=veHoiBot(p,taoHoiBot({', 'BOT.k=veHoiBot(p,m
 sua('đóng ngoặc bộ bọc', 'diem:()=>TT.state().meta.diemLuanHoi}}),{canh:botCanh', 'diem:()=>TT.state().meta.diemLuanHoi}})),{canh:botCanh');
 
 function NAO() { const S = path.join(G, 'nao'); return fs.readdirSync(S).filter(f => f.endsWith('.js')).sort().map(f => D('nao', f).trimEnd()).join('\n'); }
+// hai hàm cùng tên thì hàm sau lặng lẽ đè hàm trước: không cho ghép
+function trungTen(s) { const co = new Set(), r = []; for (const m of s.matchAll(/^(?:async )?function\*? ([\w$]+)/gm)) co.has(m[1]) ? r.push(m[1]) : co.add(m[1]); if (r.length) { console.error('Trùng tên hàm trong nao/: ' + r.join(', ')); process.exit(1); } return s; }
 if (loi.length) { console.error(`DỪNG: nền ${nenPB} đã đổi, ${loi.length} chỗ nối không khớp:\n- ` + loi.join('\n- ')); process.exit(1); }
 if (/anhluanqn1992-star|hop-thu\.anhluan/.test(js)) throw Error('Vẫn còn địa chỉ của tác giả gốc trong bản ghép');
 new Function(js); fs.mkdirSync(ra, { recursive: true }); fs.writeFileSync(path.join(ra, 'main.js'), js); fs.writeFileSync(path.join(ra, 'mod.yaml'), yaml);
