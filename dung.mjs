@@ -54,7 +54,7 @@ sua('nhường mèo khác', 'if(window.__HTT_DANG_CHAY)return;', "if(window.__HT
 // --- Phần thêm ---
 sua('nối não', 'const m=HTT_CORE({goc:VER_GOC', "try{if(MB_LOI)throw MB_LOI;MB.noi(tt,mod,()=>{try{return JSON.parse(localStorage.getItem('mod:'+VA_ID+':cfg')||'{}').heLo===true;}catch(e){return false;}});}catch(e){ghiLoi('não',e);}const m=HTT_CORE({goc:VER_GOC");
 sua('hai tab mới', 'const VIEWS={', 'const VIEWS={\n' + D('noi', 'tab_moi.js').replace(/^\/\/.*\n/gm, ''));
-sua('nút tìm đồ hợp lưới ở tab Kinh mạch', "if(!K.tinhKinhMach||!K.validPlacements){a.append(card(_L[553],_L[3043],'vang'));return;}", "if(!K.tinhKinhMach||!K.validPlacements){a.append(card(_L[553],_L[3043],'vang'));return;}\nif(NN==='vi')a.append(btn('Tìm đồ hợp nhất cho lưới này ›',()=>botHoi('đồ nào hợp nhất với kinh mạch'),'nut-phu'));");
+sua('nút tìm đồ hợp lưới ở tab Kinh mạch', "if(!K.tinhKinhMach||!K.validPlacements){a.append(card(_L[553],_L[3043],'vang'));return;}", "if(!K.tinhKinhMach||!K.validPlacements){a.append(card(_L[553],_L[3043],'vang'));return;}\nif(NN==='vi')a.append(btn('Tìm đồ hợp nhất cho lưới này ›',()=>botHoi('đồ nào hợp nhất với kinh mạch'),'nut-phu'),btn('Tìm cả bộ tu luyện nhanh nhất ›',()=>botHoi('tìm cả bộ công pháp cho tu luyện'),'nut-phu'));");
 sua('hình khối phóng to', 'const VIEWS={', D('noi', 'hinh_to.js').replace(/^\/\/.*\n/gm, '') + 'const VIEWS={');
 sua('tab Học nghề', "{k:'pb',ten:_L[528]", "{k:'mbnghe',ten:'Học nghề',ic:'x_leaf',v:'mbnghe',whole:true,show:()=>NN==='vi'},\n{k:'pb',ten:_L[528]");
 sua('tab Cẩm nang', "{k:'sl',ten:_L[544]", "{k:'mbcam',ten:'Cẩm nang',ic:'x_list',v:'mbcam',whole:true,show:()=>NN==='vi'},\n{k:'sl',ten:_L[544]");
