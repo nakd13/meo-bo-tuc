@@ -111,12 +111,15 @@ KT.push(
 
 { id: 'bi_canh', nhom: 'Đi đây đó', ten: 'Bí cảnh là gì, cách vào và ra an toàn',
   tu: 'Vào bí cảnh; vào bí cảnh bằng cách nào; vào bí cảnh cần gì; điều kiện vào bí cảnh; dungeon; phó bản; bí cảnh nào hợp cảnh giới; vào bí cảnh mang gì; hết ngày trong bí cảnh; bí cảnh là gì; bí cảnh khi nào mở; ra khỏi bí cảnh; chết trong bí cảnh; vạn thú cốc; thiên cơ các; kẹt trong bí cảnh; chờ bí cảnh mở; boss khu lõi; túi gom; vạn dược viên; vương lăng; bí cảnh ở đâu; đi phó bản; dungeon',
-  kl: 'Mỗi kỳ chỉ vào một lần. Vào lúc lành thương, có đan, viền không đỏ, và quay ra khi còn 4 ngày.',
+  kl: 'Mỗi kỳ chỉ vào một lần. Vào lúc lành thương, có đan, viền không đỏ, và nhớ canh ngày ra.',
   tt: c => c.dongBiCanh(),
   b: ['Rê chuột lên bí cảnh trên bản đồ: thẻ ghi cảnh giới vào được và bao lâu nữa mở.',
     'Tới sớm thì Ngồi đợi, nhưng nhớ tính thọ. Đa số 65 tới 130 năm mới mở một kỳ.',
     'Trong đó: đi khu dễ trước. Khu lõi có boss giữ đồ quý nhất, thắng nó hay được cơ duyên phá bình cảnh.',
-    'Đồ nhặt nằm trong túi gom. Phải ra được mới là của mình, chết bên trong là mất hết.'],
+    'Đồ nhặt nằm trong túi gom. Phải ra được mới là của mình, chết bên trong là mất hết.',
+    'Bảo vật giấu: tới gần bia manh mối là tự đọc, số nơi khả nghi bớt dần. Nhận đủ số ấn ghi ở bảng lúc vào rồi tới đúng nơi thì mở được, không phải đánh. Cầm bảo vật là ra ngay, nán lại thì đồng minh cũng có thể trở mặt.',
+    'Bị thương trong đó thì bấm Điều tức: 2 ngày lành một bậc, miễn phí.',
+    'Thử Luyện Tháp, Hồng Hoang Cốc: quay ra khi còn 4 ngày. Nơi khác cửa mở sẵn thì làm tới gần cuối cũng được.'],
   vi: 'Hết hạn mà chưa ra: phần lớn bị đẩy ra, nặng thêm một bậc thương và có thể rơi đồ. Thử Luyện Tháp, Hồng Hoang Cốc thì cửa khép lại: chờ kỳ sau mất 65 tới 130 năm, hoặc liều phá vách ra ngay, nặng thêm hai bậc thương và rơi chừng nửa số đồ nhặt được.',
   lien: ['trieu_khu', 'thuong_the', 'su_kien', 'vg_bi_canh'] },
 
