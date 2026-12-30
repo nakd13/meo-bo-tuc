@@ -72,6 +72,8 @@ sua('nhãn trên nút ở thẻ hỏi lại', "b.append(mucNho(_L[5206]))", "b.a
 sua('tính cả phần mài ải vào số năm', 'het+=R().tuViCan(cg(),i);return{moi,', 'het+=R().tuViCan(cg(),i);if(cg()>0)het+=safe(()=>MB.aiCon(n),0)||0;return{moi,');
 sua('năm lịch luyện ở thẻ thời gian', "ll:thu(()=>K('progress/lich_luyen').namLichLuyenCon(n))", 'll:thu(()=>MB.namLL())');
 sua('năm lịch luyện ở tab Tổng quan', "safe(()=>fn('progress/lich_luyen','namLichLuyenCon')(nv),null)", 'safe(()=>MB.namLL(),null)');
+// Game đưa phẩm trên 8 (đan bậc cao của Vạn Giới) nhưng chỉ nhận lại 1–8: mèo không đổi phẩm nên đừng trả lại, game tự giữ số cũ
+sua('ô vật phẩm bậc cao', "try{return THE_TILE?THE_TILE(h):h.value;}catch(e){return h.value;}", "try{const{pham,...x}=(THE_TILE?THE_TILE(h):null)||{};return x;}catch(e){return{};}");
 sua('tuyệt mệnh không phải lời khen', 'gioi (qua|lam)|tuyet)/.test(q)', 'gioi (qua|lam)|tuyet( (voi|qua|lam))?$)/.test(q)');
 sua('từ điển ghi sai thì trả câu đã kiểm', 'canhTen(Math.min(5,cg[1]))),v.nghia,v.giai_thich', "canhTen(Math.min(5,cg[1]))),o.loai==='tn'?safe(()=>MB.nghia(v),v.nghia):v.nghia,v.giai_thich");
 sua('thọ ghi hai số khác nhau', 'find((x)=>bo(x.ten)===bo(g.ten)).nghia)', "find((x)=>bo(x.ten)===bo(g.ten)).nghia.replace(/ ?Thọ chừng [^.]*\\./,''))");
