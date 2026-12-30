@@ -1,7 +1,6 @@
 {
- "ver": "3.1.13",
+ "ver": "3.1.14",
  "moi": [
-  "Bảng Linh khí trên bản đồ có thêm nút \"Hệ khắc, hệ hợp\": vòng ngũ hành, chạm vào hệ nào thì xem hệ đó khắc gì, sinh gì",
-  "Mèo báo khi Trợ Lý Mèo gốc của Mèo Lão Tổ có bản mới (chỉ báo, không tự cài)"
+  "Tab Lớp của bản đồ có thêm ô Boss: hiện chủ lãnh thổ, kẻ canh dị bảo, vương sào huyệt, cổng vào các giới; chạm vào là đi thảo phạt được"
  ]
 }

@@ -70,6 +70,6 @@ const xuat = { nguoiHoi, PB, KT, TT: () => TT, TINH_TRANG, LOI_DOC, timChuDe, hi
 return {
   // Chỉ nhận tt, mod; không đăng ký bảng, phím, nút, vé hay tự cập nhật nào: những thứ đó phần nền lo.
   noi(tt, mod, heLoTu) { TT = tt; MOD = mod; setTimeout(() => im(tbLapDan), 6000); if (heLoTu) HE_LO = heLoTu; if (im(() => localStorage.getItem('mod:' + ID + ':thu') === '1', false)) window.__mbt = xuat; },
-  hoi: hoiNao, nho: nhoThe, hoiMa: hoiMaNao, trung: (cau, t) => { const w = new Set(chuan(t).split(' ')); return new Set(chuan(cau).split(' ').filter(x => !NHE.has(x) && w.has(x))).size; }, chon: (cau, r, n) => thu('Xếp hạng chung', () => tbChon(cau, r, n), null), camNang, timBai: timCam, nghe: ngheCua, soBai: () => dangDung().length, aiCon: nv => aiCon(nv), namLL: () => namLL(taoC()), nghia: v => TN_DUNG[chuan(v.ten)] ?? v.nghia, hong: () => TINH_TRANG.filter(x => !x.ok).map(x => x.ten + ': ' + x.loi),
+  hoi: hoiNao, nho: nhoThe, hoiMa: hoiMaNao, trung: (cau, t) => { const w = new Set(chuan(t).split(' ')); return new Set(chuan(cau).split(' ').filter(x => !NHE.has(x) && w.has(x))).size; }, chon: (cau, r, n) => thu('Xếp hạng chung', () => tbChon(cau, r, n), null), camNang, timBai: timCam, nghe: ngheCua, soBai: () => dangDung().length, aiCon: nv => aiCon(nv), boss: h => dsBoss(taoC(), h), bossMuc: b => mucBoss(taoC(), b), bossVao: vaoBoss, bossNoi: s => noiDi(taoC(), s), namLL: () => namLL(taoC()), nghia: v => TN_DUNG[chuan(v.ten)] ?? v.nghia, hong: () => TINH_TRANG.filter(x => !x.ok).map(x => x.ten + ': ' + x.loi),
 };
 })(); } catch (e) { MB_LOI = e; }
