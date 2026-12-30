@@ -1,6 +1,7 @@
 {
- "ver": "3.1.12",
+ "ver": "3.1.13",
  "moi": [
-  "Lớp Linh khí trên bản đồ dễ nhìn: bốn mức bốn màu khác hẳn, có bảng chú giải, trỏ vào đâu báo mức ở đó; bật Hé lộ thì thấy cả bản đồ"
+  "Bảng Linh khí trên bản đồ có thêm nút \"Hệ khắc, hệ hợp\": vòng ngũ hành, chạm vào hệ nào thì xem hệ đó khắc gì, sinh gì",
+  "Mèo báo khi Trợ Lý Mèo gốc của Mèo Lão Tổ có bản mới (chỉ báo, không tự cài)"
  ]
 }

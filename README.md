@@ -47,4 +47,6 @@ Trong game, mèo chỉ cập nhật mod đã cài, không tự cài thêm và kh
 
 ## Khi Mèo Lão Tổ ra bản mới
 
+Mèo tự đọc số bản mới nhất của Trợ Lý Mèo gốc (`noi/bao_goc.js`, chỉ đọc một tệp chữ công khai) và hiện nhãn "Gốc có x.y.z" ở đầu bảng. Mèo không tự cài bản gốc.
+
 Chép `main.js`, `mod.yaml`, `ky.json` của bản đó đè vào `nen/`, sửa `game_version` trong `mod.yaml` ngoài cùng cho khớp, rồi chạy `node dung.mjs`. Chỗ nào không còn khớp thì lệnh dừng và nói rõ tên chỗ đó trong `dung.mjs`.
